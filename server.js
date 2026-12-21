@@ -32,7 +32,7 @@ app.get('/music-list', (req, res) => {
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
-let user = (process.env.TIKTOK_USERNAME || '').replace(/^@/, '').trim();
+let user = (process.env.TIKTOK_USERNAME || 'fireandice.live').replace(/^@/, '').trim();
 let conn = null;
 let state = 'idle';
 let info = '';

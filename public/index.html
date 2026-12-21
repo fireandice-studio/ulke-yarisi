@@ -166,9 +166,10 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim()}
 function setVh(){document.documentElement.style.setProperty('--vh',window.innerHeight+'px')}setVh();
 
-var DEF={user:'',rMin:10,gift:{ku:'LIVE FEST 26, LIVE FEST, Live Fest',tr:'TikTok',in:'GG',tm:'Heart Me, Seni seviyorum, I Love You, Love You',ps:'Rose, Gül',az:'Ice Cream Cone, Dondurma Külahı'},label:{ku:'LIVE FEST',tr:'TikTok',in:'GG',tm:'Seni seviyorum',ps:'Gül',az:'Dondurma'}};
+var DEF={user:'fireandice.live',rMin:10,gift:{ku:'LIVE FEST 26, LIVE FEST, Live Fest',tr:'TikTok',in:'GG',tm:'Heart Me, Seni seviyorum, I Love You, Love You',ps:'Rose, Gül',az:'Ice Cream Cone, Dondurma Külahı'},label:{ku:'LIVE FEST',tr:'TikTok',in:'GG',tm:'Seni seviyorum',ps:'Gül',az:'Dondurma'}};
 var ICON={ku:'livefest',tr:'tiktok',in:'gg',tm:'love',ps:'rose',az:'ice'};
 var S=load('ul-set3',null)||{};for(var k in DEF)if(S[k]==null)S[k]=JSON.parse(JSON.stringify(DEF[k]));
+if(!S.user)S.user=DEF.user;
 var R=load('ul-round',null);  // {n,endAt,score,likes,gifters,started}
 var wins=load('ul-wins',{});
 var team=load('ul-team',{});   // uid -> cid
