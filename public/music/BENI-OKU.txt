@@ -1,4 +1,8 @@
 Marş dosyalarını bu klasöre ülke koduyla koy (küçük harf):
-ku.mp3  Kürdistan      tr.mp3  Türkiye        in.mp3  Hindistan
+ku.mp3  Kürdistan
+tr.mp3  Türkiye
+in.mp3  Hindistan
+tm.mp3  Türkmenistan
+ps.mp3  Filistin
 az.mp3  Azerbaycan
 Lider olan ülkenin marşı çalar.
