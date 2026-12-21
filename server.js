@@ -12,7 +12,10 @@ const EV = lib.WebcastEvent || {};
 const MUSIC = path.join(__dirname, 'public', 'music');
 
 const app = express();
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: '7d',
+  setHeaders: (res, file) => { if (file.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache'); }
+}));
 app.get('/health', (req, res) => res.send('ok'));
 // Hangi ülkenin marşı yüklü: music klasöründeki xx.mp3 dosyaları
 app.get('/music-list', (req, res) => {

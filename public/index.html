@@ -189,12 +189,12 @@ var FD={
  az:function(x,w,h){x.fillStyle='#00b5e2';x.fillRect(0,0,w,h/3);x.fillStyle='#ef3340';x.fillRect(0,h/3,w,h/3);x.fillStyle='#509e2f';x.fillRect(0,h*2/3,w,h/3+1);crescent(x,w*.47,h/2,h*.12,w*.025,'#ef3340');x.fillStyle='#fff';star(x,w*.56,h/2,h*.06,h*.03,8,0)}
 };
 var FL={},FURL={};
-C.forEach(function(c){var im=new Image();im.onload=function(){PC={}};im.src='flags/'+c.id+'.png';FL[c.id]=im;FURL[c.id]='flags/'+c.id+'.png'});
+C.forEach(function(c){var im=new Image();im.onload=function(){PC={}};im.src='flags/'+c.id+'.png?v=3';FL[c.id]=im;FURL[c.id]='flags/'+c.id+'.png'});
 
 /* ================= sprite'lar ================= */
 var META={wolf:{n:19,w:232,h:128,cols:8},lion:{n:34,w:238,h:128,cols:8},horse:{n:35,w:220,h:128,cols:8}};
 var IMG={},loaded=0,need=0;
-C.forEach(function(c){if(IMG[c.sp])return;need++;var im=new Image();im.onload=function(){loaded++;$('load').textContent=loaded<need?'Hayvanlar yükleniyor… '+loaded+'/'+need:'Hazır ✓'};im.onerror=function(){$('load').textContent='Görsel yüklenemedi: '+c.sp};im.src='sprites/'+c.sp+'.webp';IMG[c.sp]=im});
+C.forEach(function(c){if(IMG[c.sp])return;need++;var im=new Image();im.onload=function(){loaded++;$('load').textContent=loaded<need?'Hayvanlar yükleniyor… '+loaded+'/'+need:'Hazır ✓'};im.onerror=function(){$('load').textContent='Görsel yüklenemedi: '+c.sp};im.src='sprites/'+c.sp+'.webp?v=3';IMG[c.sp]=im});
 function meta(sp){return sp.indexOf('horse')===0?META.horse:META[sp]}
 
 /* ================= ses ================= */
@@ -227,7 +227,7 @@ function drawGiftIcon(cid,cx,cy,s){var al=aliases(cid);for(var i=0;i<al.length;i
 
 /* ================= sahne ================= */
 var cv=$('cv'),x=cv.getContext('2d'),W=0,H=0,LH=0,DPR=1;
-var BG={};['sky','mtn','hills','ground'].forEach(function(n){var im=new Image();im.src='bg/'+n+'.webp';BG[n]=im});
+var BG={};['sky','mtn','hills','ground'].forEach(function(n){var im=new Image();im.src='bg/'+n+'.webp?v=3';BG[n]=im});
 var L={};C.forEach(function(c,i){L[c.id]={row:i,d:0,boost:0,fr:Math.random()*60,scroll:Math.random()*800,flash:0,pops:[],sparks:[]}});
 var SC={};
 function scaled(im,h){if(!ok(im))return null;var tw=Math.round(im.naturalWidth*h/im.naturalHeight*DPR),th=Math.round(h*DPR);var c=document.createElement('canvas');c.width=tw;c.height=th;c.getContext('2d').drawImage(im,0,0,tw,th);return c}
@@ -277,9 +277,8 @@ function panel(c,rank){
   var fh=Math.min(16,h*.28),fw=fh*1.5,lx=8,ty=pad+h*.08;
   if(ok(FL[c.id]))x.drawImage(FL[c.id],lx,ty,fw,fh);
   x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='400 '+Math.max(12,Math.min(19,h*.3))+'px Anton,Impact,sans-serif';x.fillText(fit(String(R.score[c.id]|0),w-fw-12),lx+fw+5,ty+fh*.95);
-  var gs=Math.min(17,h*.28),gy=pad+h*.6;
-  drawGiftIcon(c.id,lx+gs/2,gy-gs*.1,gs);
-  x.fillStyle='#ffd23f';var lb=giftLabel(c.id),fz=Math.max(8,Math.min(11,h*.19));x.font='800 '+fz+'px Rubik,sans-serif';while(fz>6.5&&x.measureText(lb).width>w-gs-12){fz-=.5;x.font='800 '+fz+'px Rubik,sans-serif'}x.fillText(fit(lb,w-gs-12),lx+gs+4,gy+gs*.18);
+  var gs=Math.min(30,h*.42),gy=pad+h*.6;
+  drawGiftIcon(c.id,w/2+2,gy-gs*.08,gs);
   x.fillStyle='rgba(255,255,255,.85)';x.font='700 '+Math.max(8,Math.min(10,h*.17))+'px Rubik,sans-serif';
   x.fillText(fit((k?'👑'+k:'👥'+(R.members[c.id]|0))+((wins[c.id]|0)?' 🏆'+wins[c.id]:''),w-10),lx,pad+h*.93);
   x=sx;PC[c.id]=pc={c:cvs,key:key};
