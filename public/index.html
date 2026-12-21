@@ -207,9 +207,9 @@ function meta(sp){return sp.indexOf('horse')===0?META.horse:META[sp]}
 /* ================= ses ================= */
 var ac=null;
 function tone(f,t0,d,type,vol){if(!ac)return;try{var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function sGift(big){tone(880,0,.1,'triangle',.1);tone(1320,.06,.14,'triangle',.09);if(big){tone(660,.12,.3,'square',.06);tone(990,.2,.4,'square',.06)}}
-function sCheer(){if(!ac)return;try{var len=ac.sampleRate*1.2,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++){var env=Math.min(1,i/(ac.sampleRate*.15))*Math.pow(1-i/len,1.5);d[i]=(Math.random()*2-1)*env*(.6+.4*Math.sin(i/900))}var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;f.Q.value=.6;var g=ac.createGain();g.gain.value=.35;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
-function fanfare(){[523,659,784,1047,784,1047].forEach(function(f,k){tone(f,k*.15,.32,'square',.07)})}
+var _sg=0;function sGift(big){var n=Date.now();if(n-_sg<300&&!big)return;_sg=n;tone(880,0,.1,'triangle',.012);tone(1320,.06,.14,'triangle',.01);if(big){tone(660,.12,.3,'triangle',.015);tone(990,.2,.4,'triangle',.015)}}
+function sCheer(){if(!ac)return;try{var len=ac.sampleRate*1.2,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++){var env=Math.min(1,i/(ac.sampleRate*.15))*Math.pow(1-i/len,1.5);d[i]=(Math.random()*2-1)*env*(.6+.4*Math.sin(i/900))}var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;f.Q.value=.6;var g=ac.createGain();g.gain.value=.06;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+function fanfare(){[523,659,784,1047,784,1047].forEach(function(f,k){tone(f,k*.15,.32,'triangle',.03)})}
 var au=new Audio();au.loop=true;var auId=null,fadeT=null,anthems={},serverMusic={};
 function src(id){return anthems[id]||serverMusic[id]||null}
 function playAnthem(id){if(auId===id)return;clearInterval(fadeT);
