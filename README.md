@@ -19,3 +19,8 @@ Azerbaycan (atlar). Gerçekçi koşu animasyonları public/sprites içinde.
 ## Notlar
 - Ayarlar'da her ülkeye bir hediye adı yaz. Bilinmeyen hediye "Eşleşmeyen hediyeler"e düşer.
 - Render ücretsiz plan 15 dk boşta uyur; yayından önce sayfayı aç.
+
+## Marş kayıtları (Wikimedia Commons)
+- Türkiye: "Ceddin Deden" kaydı, Mahmoud Gul, CC BY-SA 4.0
+- Azerbaycan, Hindistan, Türkmenistan: ABD Donanma Bandosu kayıtları (kamu malı)
+- Kürdistan: "Kurdistan (Instrumental).ogg", Filistin: "National Anthem of Palestine - Fida'i - Instrumental" (Commons lisanslarına göre)
