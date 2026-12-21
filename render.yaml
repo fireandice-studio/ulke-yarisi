@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ulke-yarisi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: TIKTOK_USERNAME
+        sync: false
+      - key: SIGN_API_KEY
+        sync: false
