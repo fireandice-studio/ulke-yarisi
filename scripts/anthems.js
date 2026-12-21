@@ -12,8 +12,11 @@ const ANTHEMS = {
   ps: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/National_Anthem_of_Palestine_-_Fida%27i_-_Instrumental_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A.ogg/National_Anthem_of_Palestine_-_Fida%27i_-_Instrumental_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A.ogg.mp3'
 };
 
+// Sessizlik eşiği (sessiz/çok yumuşak girişleri de keser)
+const TH = { ku: '-26dB' };
 let ffmpegPath = null;
 try { ffmpegPath = require('ffmpeg-static'); } catch (e) {}
+const info = {};
 (async () => {
   if (typeof fetch !== 'function') { console.log('[marş] fetch yok, atlandı'); return; }
   for (const [id, url] of Object.entries(ANTHEMS)) {
@@ -27,13 +30,23 @@ try { ffmpegPath = require('ffmpeg-static'); } catch (e) {}
       if (ffmpegPath) {
         try {
           execFileSync(ffmpegPath, ['-y', '-loglevel', 'error', '-i', tmp, '-af',
-            'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,areverse,' +
-            'silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.2,areverse,' +
-            'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '44100', '-b:a', '160k', dest]);
+            'loudnorm=I=-16:TP=-1.5:LRA=11,' +
+            'silenceremove=start_periods=1:start_threshold=' + (TH[id] || '-38dB') + ':start_silence=0.03,areverse,' +
+            'silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.2,areverse', '-ar', '44100', '-b:a', '160k', dest]);
           fs.unlinkSync(tmp);
         } catch (e) { console.log('[marş] işlenemedi', id, e.message); fs.renameSync(tmp, dest); }
       } else fs.renameSync(tmp, dest);
       console.log('[marş] hazır', id);
+      if (ffmpegPath) {
+        try {
+          const f = path.join(MUSIC, id + '.rms.txt');
+          execFileSync(ffmpegPath, ['-y', '-loglevel', 'error', '-t', '12', '-i', dest, '-af',
+            'asetnsamples=n=11025,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=' + f, '-f', 'null', '-']);
+          const vals = fs.readFileSync(f, 'utf8').split('\n').filter(l => l.indexOf('RMS_level') >= 0).map(l => Math.round(parseFloat(l.split('=')[1])));
+          info[id] = vals; fs.unlinkSync(f);
+        } catch (e) { info[id] = 'err ' + e.message; }
+      }
     } catch (e) { console.log('[marş] hata', id, e.message); }
   }
+  try { fs.writeFileSync(path.join(MUSIC, 'info.json'), JSON.stringify({ ffmpeg: !!ffmpegPath, rms_per_quarter_second: info })); } catch (e) {}
 })();
