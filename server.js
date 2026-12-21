@@ -29,6 +29,29 @@ app.get('/music-list', (req, res) => {
   });
 });
 
+// Marşlar: music klasöründe yoksa Wikimedia Commons'taki serbest kayıtlardan indirilir
+const ANTHEMS = {
+  tr: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/Istikl%C3%A2l_Marsi_instrumetal.ogg/Istikl%C3%A2l_Marsi_instrumetal.ogg.mp3',
+  ku: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Kurdistan_%28Instrumental%29.ogg/Kurdistan_%28Instrumental%29.ogg.mp3',
+  in: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/94/Jana_Gana_Mana_instrumental.ogg/Jana_Gana_Mana_instrumental.ogg.mp3',
+  tm: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f0/National_anthem_of_Turkmenistan%2C_performed_by_the_United_States_Navy_Band.oga/National_anthem_of_Turkmenistan%2C_performed_by_the_United_States_Navy_Band.oga.mp3',
+  az: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/9/91/National_Anthem_of_the_Republic_of_Azerbaijan_instrumental.ogg/National_Anthem_of_the_Republic_of_Azerbaijan_instrumental.ogg.mp3',
+  ps: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/National_Anthem_of_Palestine_-_Fida%27i_-_Instrumental_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A.ogg/National_Anthem_of_Palestine_-_Fida%27i_-_Instrumental_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A_%D9%81%D9%90%D8%AF%D9%8E%D8%A7%D8%A6%D9%90%D9%8A.ogg.mp3'
+};
+async function fetchAnthems() {
+  if (typeof fetch !== 'function') return;
+  for (const [id, url] of Object.entries(ANTHEMS)) {
+    const dest = path.join(MUSIC, id + '.mp3');
+    if (fs.existsSync(dest)) continue;
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': 'UlkeYarisi/1.0 (TikTok live game; contact via GitHub fireandice-studio)' } });
+      if (!r.ok) { console.log('[marş] indirilemedi', id, r.status); continue; }
+      fs.writeFileSync(dest, Buffer.from(await r.arrayBuffer()));
+      console.log('[marş] hazır', id);
+    } catch (e) { console.log('[marş] hata', id, e.message); }
+  }
+}
+
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
 
@@ -140,4 +163,5 @@ wss.on('connection', ws => {
 server.listen(process.env.PORT || 3000, () => {
   console.log('Ülkeler Yarışıyor çalışıyor, port', process.env.PORT || 3000);
   connect();
+  fetchAnthems();
 });

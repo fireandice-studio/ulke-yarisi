@@ -218,7 +218,7 @@ function src(id){return anthems[id]||serverMusic[id]||null}
 function playAnthem(id){if(auId===id)return;clearInterval(fadeT);
  function go(){auId=id;var s=id&&src(id);if(!s){au.pause();return}au.src=s;au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){});var v=0;fadeT=setInterval(function(){v=Math.min(.4,v+.04);au.volume=v;if(v>=.4)clearInterval(fadeT)},60)}
  if(!au.paused&&au.volume>0){var v=au.volume;fadeT=setInterval(function(){v=Math.max(0,v-.15);au.volume=v;if(v<=0){clearInterval(fadeT);go()}},50)}else go()}
-fetch('music-list').then(function(r){return r.json()}).then(function(m){serverMusic=m||{};auId=null;leaderCheck(true)}).catch(function(){});
+function loadMusic(){fetch('music-list').then(function(r){return r.json()}).then(function(m){var n=Object.keys(m||{}).length,o=Object.keys(serverMusic).length;serverMusic=m||{};if(n!==o){auId=null;leaderCheck(true)}if(n<6)setTimeout(loadMusic,15000)}).catch(function(){setTimeout(loadMusic,15000)})}loadMusic();
 var db=null;
 try{var rq=indexedDB.open('ul-anthems',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('a')};rq.onsuccess=function(){db=rq.result;try{var c=db.transaction('a').objectStore('a').openCursor();c.onsuccess=function(){var r=c.result;if(r){anthems[r.key]=URL.createObjectURL(r.value);r.continue()}else{auId=null;leaderCheck(true)}}}catch(e){}}}catch(e){}
 
