@@ -110,7 +110,6 @@ button,input,select{font:inherit}
 <div id="tops"><div>🥇 —</div><div>🥈 —</div><div>🥉 —</div></div>
 <div id="bar">
 <button id="bSet">⚙ Ayarlar</button>
-<button id="bDemo">▶ Demo</button>
 <button id="bLive">Yayın modu</button>
 <button id="bNext">⏭ Yeni tur</button>
 </div>
@@ -147,6 +146,9 @@ button,input,select{font:inherit}
 <h4>Marşlar</h4>
 <p class="note">GitHub'da public/music klasörüne ku.mp3, tr.mp3, in.mp3, tm.mp3, ps.mp3, az.mp3 koyarsan otomatik gelir. Buradan telefondan da seçebilirsin.</p>
 <div id="aus" class="line"></div>
+<h4>Test</h4>
+<p class="note">Sahte izleyicilerle oyunu dener. Gerçek yayında açma; sahte puanlar ekler. Bitince "Yeni tur" ile sıfırla.</p>
+<div class="line"><button class="sb" id="bDemo">▶ Demo</button></div>
 <h4>Sıfırla</h4>
 <div class="line"><button class="sb" id="bWipe">Galibiyetleri sıfırla</button></div>
 </div>
@@ -408,7 +410,7 @@ $('bDemo').onclick=function(){if(demoT){stopDemo();return}
   if(r<.25)onChat({uid:uid,text:'hadi '+byId[pick()].al[0]});
   else if(r<.6)onLike({uid:uid,n:15+((Math.random()*40)|0)});
   else{if(!team[uid])joinTeam(uid,pick());var big=Math.random()<.06;onGift({name:aliases(team[uid])[0]||'Demo hediye',id:0,uid:uid,nick:nm,count:big?1:1+((Math.random()*3)|0),dia:big?99:1})}},260);
- $('bDemo').classList.add('on');$('bDemo').textContent='■ Durdur'};
+ $('bDemo').classList.add('on');$('bDemo').textContent='■ Demoyu durdur';$('set').classList.remove('show')};
 
 /* ================= kontroller ================= */
 $('stage').addEventListener('click',function(e){var r=$('stage').getBoundingClientRect(),row=Math.floor((e.clientY-r.top)/(r.height/C.length));C.forEach(function(c){if(Math.round(L[c.id].row)===row)addScore(c.id,3,null,true,false)})});
@@ -430,7 +432,7 @@ $('unm').addEventListener('change',function(e){var g=e.target.getAttribute('data
 $('rMin').addEventListener('change',function(e){var old=S.rMin;S.rMin=+e.target.value||10;save('ul-set3',S);if(R.endAt&&!winShown){R.endAt+= (S.rMin-old)*60000;save('ul-round',R)}});
 $('bConn').onclick=function(){S.user=$('tUser').value.replace(/^@/,'').trim();save('ul-set3',S);if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'connect',user:S.user}));setSt('wait','Bağlanıyor @'+S.user)};
 $('bWipe').onclick=function(){wins={};save('ul-wins',wins)};
-$('bSet').onclick=function(){stopDemo();renderSet();$('set').classList.add('show')};
+$('bSet').onclick=function(){renderSet();$('set').classList.add('show')};
 $('bClose').onclick=function(){$('set').classList.remove('show')};
 
 resize();tops();leaderCheck(true);requestAnimationFrame(frame);
