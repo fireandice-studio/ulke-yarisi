@@ -334,7 +334,7 @@ function addScore(cid,pts,who,isGift,big){
  if(big&&who){$('gpN').textContent='@'+who;$('gpF').src=FURL[cid];$('gpP').textContent='+'+pts;restart($('gpop'),'show')}
  leaderCheck(false);
 }
-function joinTeam(uid,cid){if(!uid||team[uid]===cid)return;var old=team[uid];if(old&&R.members[old])R.members[old]--;team[uid]=cid;R.members[cid]=(R.members[cid]|0)+1;save('ul-team',team);save('ul-round',R)}
+function joinTeam(uid,cid){if(!uid||team[uid])return;team[uid]=cid;R.members[cid]=(R.members[cid]|0)+1;save('ul-team',team);save('ul-round',R)}
 function aliases(cid){return String(S.gift[cid]||'').split(',').map(function(a){return gn(a)}).filter(function(a){return a})}
 function giftCountry(name,id,uid){var nn=gn(name),ids=String(id);for(var i=0;i<C.length;i++){var al=aliases(C[i].id);if(al.indexOf(nn)>=0||al.indexOf(ids)>=0)return C[i].id}return team[uid]||null}
 var unmatched={};
