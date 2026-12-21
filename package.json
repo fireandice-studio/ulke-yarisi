@@ -5,7 +5,8 @@
   "description": "TikTok canlı yayın için ülkeler yarışı oyunu: hediyeleri okur, ülkelere puan yazar",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "postinstall": "node scripts/anthems.js"
   },
   "engines": {
     "node": ">=18"
