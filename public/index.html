@@ -150,7 +150,8 @@ button,input,select{font:inherit}
 <p class="note">Sahte izleyicilerle oyunu dener. Gerçek yayında açma; sahte puanlar ekler. Bitince "Yeni tur" ile sıfırla.</p>
 <div class="line"><button class="sb" id="bDemo">▶ Demo</button></div>
 <h4>Sıfırla</h4>
-<div class="line"><button class="sb" id="bWipe">Galibiyetleri sıfırla</button></div>
+<p class="note">Turu 1'e, puanları, takımları ve galibiyetleri sıfırlar. Yayın öncesi temiz başlangıç için.</p>
+<div class="line"><button class="sb" id="bWipe">Her şeyi sıfırla (Tur 1)</button></div>
 </div>
 </div>
 </div>
@@ -431,7 +432,7 @@ $('aus').addEventListener('change',function(e){var c=e.target.getAttribute('data
 $('unm').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.value;if(!g||!c)return;S.gift[c]=(S.gift[c]?S.gift[c]+', ':'')+g;delete unmatched[g];save('ul-set3',S);PC={};renderSet()});
 $('rMin').addEventListener('change',function(e){var old=S.rMin;S.rMin=+e.target.value||10;save('ul-set3',S);if(R.endAt&&!winShown){R.endAt+= (S.rMin-old)*60000;save('ul-round',R)}});
 $('bConn').onclick=function(){S.user=$('tUser').value.replace(/^@/,'').trim();save('ul-set3',S);if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'connect',user:S.user}));setSt('wait','Bağlanıyor @'+S.user)};
-$('bWipe').onclick=function(){wins={};save('ul-wins',wins)};
+$('bWipe').onclick=function(){stopDemo();clearTimeout(winT);winShown=false;$('win').classList.remove('show');wins={};save('ul-wins',wins);newRound(1);team={};save('ul-team',team);unmatched={};C.forEach(function(c){L[c.id].d=0});leader=null;auId=null;au.pause();startRound();tops();PC={};_tr='';$('bWipe').textContent='Sıfırlandı ✓';setTimeout(function(){$('bWipe').textContent='Her şeyi sıfırla (Tur 1)'},1500)};
 $('bSet').onclick=function(){renderSet();$('set').classList.add('show')};
 $('bClose').onclick=function(){$('set').classList.remove('show')};
 
