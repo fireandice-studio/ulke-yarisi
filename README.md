@@ -1,7 +1,7 @@
 # Ülkeler Yarışı — TikTok canlı yayın oyunu
 
-7 ülke yarışır: Kürdistan (aslan), Türkiye (kurt), Hindistan, Türkmenistan, Filistin,
-Yunanistan, Azerbaycan (atlar). Gerçekçi koşu animasyonları public/sprites içinde.
+6 ülke yarışır: Kürdistan (aslan), Türkiye (kurt), Hindistan, Türkmenistan, Filistin,
+Azerbaycan (atlar). Gerçekçi koşu animasyonları public/sprites içinde.
 
 ## Kurallar (ekranda yazar)
 - 1 jeton = ülkene 3 puan (son 30 saniyede x2)

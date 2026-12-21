@@ -134,12 +134,12 @@ button,input,select{font:inherit}
 <h4>Tur süresi</h4>
 <div class="line"><select id="rMin"><option value="10">10 dakika</option><option value="5">5 dakika</option><option value="3">3 dakika</option><option value="15">15 dakika</option></select></div>
 <h4>Ülke hediyeleri</h4>
-<p class="note">TikTok'un sistemdeki İngilizce hediye adını yaz (Rose, GG, TikTok, Ice Cream Cone, Heart Me, Coffee, Football); ekranda Türkçesi ve sembolü görünür. O hediye gelince o ülkeye puan yazılır. Takımına katılmış biri başka bir hediye atarsa puan kendi takımına gider.</p>
+<p class="note">Solda ekranda görünen ad, sağda TikTok'un sistemdeki hediye adları (virgülle birden fazla yazılabilir). Yayında eşleşmeyen bir hediye gelirse aşağıdaki listeden ülkesini seçmen yeterli, adı otomatik eklenir. O hediye gelince o ülkeye puan yazılır. Takımına katılmış biri başka bir hediye atarsa puan kendi takımına gider.</p>
 <div id="rows"></div>
 <h4>Eşleşmeyen hediyeler</h4>
 <div id="unm"><p class="note">Henüz yok.</p></div>
 <h4>Marşlar</h4>
-<p class="note">GitHub'da public/music klasörüne ku.mp3, tr.mp3, in.mp3, tm.mp3, ps.mp3, gr.mp3, az.mp3 koyarsan otomatik gelir. Buradan telefondan da seçebilirsin.</p>
+<p class="note">GitHub'da public/music klasörüne ku.mp3, tr.mp3, in.mp3, tm.mp3, ps.mp3, az.mp3 koyarsan otomatik gelir. Buradan telefondan da seçebilirsin.</p>
 <div id="aus" class="line"></div>
 <h4>Sıfırla</h4>
 <div class="line"><button class="sb" id="bWipe">Galibiyetleri sıfırla</button></div>
@@ -156,7 +156,6 @@ var C=[
  {id:'in',sp:'horse_gold',col:'#ff9933',al:['hindistan','india','hint','hindu','🇮🇳']},
  {id:'tm',sp:'horse_black',col:'#00843d',al:['türkmenistan','turkmenistan','türkmen','turkmen','🇹🇲']},
  {id:'ps',sp:'horse_grey',col:'#149954',al:['filistin','palestine','falastin','filistine','🇵🇸']},
- {id:'gr',sp:'horse_chestnut',col:'#0d5eaf',al:['yunanistan','greece','yunan','hellas','ellada','🇬🇷']},
  {id:'az',sp:'horse_bay',col:'#00b5e2',al:['azerbaycan','azerbaijan','azeri','azerbaýjan','🇦🇿']}
 ];
 var byId={};C.forEach(function(c){byId[c.id]=c});
@@ -167,8 +166,9 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function norm(s){return String(s||'').toLocaleLowerCase('tr').replace(/\s+/g,' ').trim()}
 function setVh(){document.documentElement.style.setProperty('--vh',window.innerHeight+'px')}setVh();
 
-var DEF={user:'',rMin:10,gift:{ku:'GG',tr:'Rose',in:'TikTok',tm:'Ice Cream Cone',ps:'Heart Me',gr:'Coffee',az:'Football'}};
-var S=load('ul-set2',null)||{};for(var k in DEF)if(S[k]==null)S[k]=JSON.parse(JSON.stringify(DEF[k]));
+var DEF={user:'',rMin:10,gift:{ku:'LIVE FEST 26, LIVE FEST, Live Fest',tr:'TikTok',in:'GG',tm:'Heart Me, Seni seviyorum, I Love You, Love You',ps:'Rose, Gül',az:'Ice Cream Cone, Dondurma Külahı'},label:{ku:'LIVE FEST',tr:'TikTok',in:'GG',tm:'Seni seviyorum',ps:'Gül',az:'Dondurma'}};
+var ICON={ku:'livefest',tr:'tiktok',in:'gg',tm:'love',ps:'rose',az:'ice'};
+var S=load('ul-set3',null)||{};for(var k in DEF)if(S[k]==null)S[k]=JSON.parse(JSON.stringify(DEF[k]));
 var R=load('ul-round',null);  // {n,endAt,score,likes,gifters,started}
 var wins=load('ul-wins',{});
 var team=load('ul-team',{});   // uid -> cid
@@ -216,13 +216,13 @@ try{var rq=indexedDB.open('ul-anthems',1);rq.onupgradeneeded=function(){rq.resul
 var TRN={'rose':'Gül','ice cream cone':'Dondurma','heart me':'Kalp','coffee':'Kahve','football':'Futbol','gg':'GG','tiktok':'TikTok'};
 var GIMG={};function gn(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim()}   // isim(küçük harf) -> Image (TikTok'tan gelen gerçek ikon)
 function setGiftImg(name,url){var k=gn(name);if(!url||GIMG[k])return;var im=new Image();im.src=url;GIMG[k]=im}
-function giftLabel(name){var k=gn(name);return TRN[k]||name||'—'}
-function drawGiftIcon(name,cx,cy,s){var k=gn(name),im=GIMG[k];
- if(im&&im.complete&&im.naturalWidth){x.drawImage(im,cx-s/2,cy-s/2,s,s);return}
- x.save();x.textAlign='center';x.textBaseline='middle';
- if(k==='gg'){var g=x.createLinearGradient(0,cy-s/2,0,cy+s/2);g.addColorStop(0,'#ffe46b');g.addColorStop(1,'#f19a00');x.fillStyle=g;rr(cx-s/2,cy-s*.38,s,s*.76,s*.2);x.fill();x.fillStyle='#5a2a00';x.font='900 '+(s*.5)+'px Rubik,sans-serif';x.fillText('GG',cx,cy+s*.03)}
- else if(k==='tiktok'){x.fillStyle='#111';x.beginPath();x.arc(cx,cy,s/2,0,7);x.fill();x.font='900 '+(s*.72)+'px Rubik,sans-serif';x.fillStyle='#25f4ee';x.fillText('♪',cx-s*.05,cy-s*.02);x.fillStyle='#fe2c55';x.fillText('♪',cx+s*.05,cy+s*.03);x.fillStyle='#fff';x.fillText('♪',cx,cy)}
- else{var e={'rose':'🌹','ice cream cone':'🍦','heart me':'💗','coffee':'☕','football':'⚽'}[k]||'🎁';x.font=(s*.86)+'px sans-serif';x.fillText(e,cx,cy+s*.04)}
+function giftLabel(cid){return (S.label&&S.label[cid])||aliases(cid)[0]||'—'}
+function drawGiftIcon(cid,cx,cy,s){var al=aliases(cid);for(var i=0;i<al.length;i++){var im=GIMG[al[i]];if(im&&im.complete&&im.naturalWidth){x.drawImage(im,cx-s/2,cy-s/2,s,s);return}}
+ var k=ICON[cid];x.save();x.textAlign='center';x.textBaseline='middle';
+ if(k==='gg'){x.font='italic 900 '+(s*.62)+'px Rubik,Arial Black,sans-serif';var g=x.createLinearGradient(cx-s/2,0,cx+s/2,0);g.addColorStop(0,'#ff5fa2');g.addColorStop(.5,'#ffd23f');g.addColorStop(1,'#ff5fa2');x.lineWidth=s*.12;x.strokeStyle='#4b2a8a';x.strokeText('GG',cx,cy+s*.04);x.fillStyle=g;x.fillText('GG',cx,cy+s*.04)}
+ else if(k==='tiktok'||k==='livefest'){var r=s/2;if(k==='livefest'){var g2=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g2.addColorStop(0,'#fe2c55');g2.addColorStop(1,'#25f4ee');x.fillStyle=g2;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(cx,cy,r*.78,0,7);x.fill()}else{x.fillStyle='#e9dcff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+  x.font='900 '+(s*.7)+'px Rubik,sans-serif';x.fillStyle='#25f4ee';x.fillText('♪',cx-s*.05,cy-s*.02);x.fillStyle='#fe2c55';x.fillText('♪',cx+s*.05,cy+s*.03);x.fillStyle=k==='livefest'?'#fff':'#7b3fe4';x.fillText('♪',cx,cy)}
+ else{var e={rose:'🌹',love:'🥰',ice:'🍦'}[k]||'🎁';x.font=(s*.86)+'px sans-serif';x.fillText(e,cx,cy+s*.04)}
  x.restore()}
 
 /* ================= sahne ================= */
@@ -267,7 +267,7 @@ function rr(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.lineTo(x0+w-r,y0);x.q
 function fit(s,w){while(s.length>2&&x.measureText(s).width>w)s=s.slice(0,-2)+'…';return s}
 var PC={};
 function panel(c,rank){
- var pad=Math.max(3,LH*.08),h=LH-pad*2,w=PW-4,k=king(c.id),key=[R.score[c.id]|0,rank===0,k,R.members[c.id]|0,wins[c.id]|0,S.gift[c.id],ok(GIMG[gn(S.gift[c.id])])?1:0,ok(FL[c.id])?1:0,PW,LH].join('|');
+ var pad=Math.max(3,LH*.08),h=LH-pad*2,w=PW-4,k=king(c.id),key=[R.score[c.id]|0,rank===0,k,R.members[c.id]|0,wins[c.id]|0,S.gift[c.id],aliases(c.id).some(function(a){return ok(GIMG[a])})?1:0,S.label&&S.label[c.id],ok(FL[c.id])?1:0,PW,LH].join('|');
  var pc=PC[c.id];
  if(!pc||pc.key!==key){
   var cvs=pc?pc.c:document.createElement('canvas');cvs.width=Math.round((PW+2)*DPR);cvs.height=Math.round(LH*DPR);var g=cvs.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,PW+2,LH);
@@ -277,9 +277,9 @@ function panel(c,rank){
   var fh=Math.min(16,h*.28),fw=fh*1.5,lx=8,ty=pad+h*.08;
   if(ok(FL[c.id]))x.drawImage(FL[c.id],lx,ty,fw,fh);
   x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='400 '+Math.max(12,Math.min(19,h*.3))+'px Anton,Impact,sans-serif';x.fillText(fit(String(R.score[c.id]|0),w-fw-12),lx+fw+5,ty+fh*.95);
-  var gs=Math.min(15,h*.27),gy=pad+h*.6,gname=S.gift[c.id]||'';
-  drawGiftIcon(gname,lx+gs/2,gy-gs*.1,gs);
-  x.fillStyle='#ffd23f';x.font='800 '+Math.max(8,Math.min(10,h*.18))+'px Rubik,sans-serif';x.fillText(fit(giftLabel(gname),w-gs-12),lx+gs+4,gy+gs*.18);
+  var gs=Math.min(17,h*.28),gy=pad+h*.6;
+  drawGiftIcon(c.id,lx+gs/2,gy-gs*.1,gs);
+  x.fillStyle='#ffd23f';var lb=giftLabel(c.id),fz=Math.max(8,Math.min(11,h*.19));x.font='800 '+fz+'px Rubik,sans-serif';while(fz>6.5&&x.measureText(lb).width>w-gs-12){fz-=.5;x.font='800 '+fz+'px Rubik,sans-serif'}x.fillText(fit(lb,w-gs-12),lx+gs+4,gy+gs*.18);
   x.fillStyle='rgba(255,255,255,.85)';x.font='700 '+Math.max(8,Math.min(10,h*.17))+'px Rubik,sans-serif';
   x.fillText(fit((k?'👑'+k:'👥'+(R.members[c.id]|0))+((wins[c.id]|0)?' 🏆'+wins[c.id]:''),w-10),lx,pad+h*.93);
   x=sx;PC[c.id]=pc={c:cvs,key:key};
@@ -290,7 +290,7 @@ var last=0;
 function frame(ts){if(last&&ts/1000-last<1/31){requestAnimationFrame(frame);return}var t=ts/1000,dt=Math.min(.06,last?t-last:0);last=t;
  if(!W||cv.width!==Math.round(W*DPR))resize();if(SC.key!==W+'x'+LH&&W)prep();
  x.setTransform(DPR,0,0,DPR,0,0);
- PW=Math.min(84,Math.max(70,W*.2));FW=Math.min(30,LH*.4);
+ PW=Math.min(96,Math.max(84,W*.23));FW=Math.min(30,LH*.4);
  var maxS=0;C.forEach(function(c){maxS=Math.max(maxS,R.score[c.id]|0)});
  var order=C.slice().sort(function(a,b){var d=(R.score[b.id]|0)-(R.score[a.id]|0);return d||C.indexOf(a)-C.indexOf(b)});
  var rank={};order.forEach(function(c,i){rank[c.id]=i});
@@ -328,7 +328,8 @@ function addScore(cid,pts,who,isGift,big){
  leaderCheck(false);
 }
 function joinTeam(uid,cid){if(!uid||team[uid]===cid)return;var old=team[uid];if(old&&R.members[old])R.members[old]--;team[uid]=cid;R.members[cid]=(R.members[cid]|0)+1;save('ul-team',team);save('ul-round',R)}
-function giftCountry(name,id,uid){var nn=norm(name),ids=String(id);for(var i=0;i<C.length;i++){var g=norm(S.gift[C[i].id]);if(g&&(g===nn||g===ids))return C[i].id}return team[uid]||null}
+function aliases(cid){return String(S.gift[cid]||'').split(',').map(function(a){return gn(a)}).filter(function(a){return a})}
+function giftCountry(name,id,uid){var nn=gn(name),ids=String(id);for(var i=0;i<C.length;i++){var al=aliases(C[i].id);if(al.indexOf(nn)>=0||al.indexOf(ids)>=0)return C[i].id}return team[uid]||null}
 var unmatched={};
 function onGift(m){var cid=giftCountry(m.name,m.id,m.uid);
  if(!cid){var u=unmatched[m.name]||(unmatched[m.name]={n:0});u.n+=m.count||1;if($('set').classList.contains('show'))renderUnm();return}
@@ -389,7 +390,7 @@ $('bDemo').onclick=function(){if(demoT){stopDemo();return}
  demoT=setInterval(function(){var r=Math.random(),nm=names[(Math.random()*names.length)|0],uid='d'+nm;
   if(r<.25)onChat({uid:uid,text:'hadi '+byId[pick()].al[0]});
   else if(r<.6)onLike({uid:uid,n:15+((Math.random()*40)|0)});
-  else{if(!team[uid])joinTeam(uid,pick());var big=Math.random()<.06;onGift({name:S.gift[team[uid]]||'Demo hediye',id:0,uid:uid,nick:nm,count:big?1:1+((Math.random()*3)|0),dia:big?99:1})}},260);
+  else{if(!team[uid])joinTeam(uid,pick());var big=Math.random()<.06;onGift({name:aliases(team[uid])[0]||'Demo hediye',id:0,uid:uid,nick:nm,count:big?1:1+((Math.random()*3)|0),dia:big?99:1})}},260);
  $('bDemo').classList.add('on');$('bDemo').textContent='■ Durdur'};
 
 /* ================= kontroller ================= */
@@ -404,13 +405,13 @@ $('bLive').onclick=function(){$('app').classList.toggle('live');$('bLive').class
 /* ================= ayarlar ================= */
 function renderUnm(){var ks=Object.keys(unmatched);$('unm').innerHTML=ks.length?ks.map(function(n){return '<div class="um"><b>🎁 '+esc(n)+' ×'+unmatched[n].n+'</b><select data-g="'+esc(n)+'"><option value="">Ülke seç…</option>'+C.map(function(c){return '<option value="'+c.id+'">'+c.al[0]+'</option>'}).join('')+'</select></div>'}).join(''):'<p class="note">Henüz yok.</p>'}
 function renderSet(){$('tUser').value=S.user||'';$('rMin').value=String(S.rMin);
- $('rows').innerHTML=C.map(function(c){return '<div class="row"><img src="'+FURL[c.id]+'" alt=""><input type="text" data-c="'+c.id+'" value="'+esc(S.gift[c.id]||'')+'" placeholder="TikTok hediye adı (İngilizce)"><span>'+esc(giftLabel(S.gift[c.id]))+'</span></div>'}).join('');
+ $('rows').innerHTML=C.map(function(c){return '<div class="row"><img src="'+FURL[c.id]+'" alt=""><input type="text" data-l="'+c.id+'" value="'+esc(giftLabel(c.id))+'" placeholder="Ekranda görünen ad" style="flex:0 1 120px"><input type="text" data-c="'+c.id+'" value="'+esc(S.gift[c.id]||'')+'" placeholder="TikTok adları, virgülle"></div>'}).join('');
  $('aus').innerHTML=C.map(function(c){return '<label class="sb'+(src(c.id)?' ok':'')+'"><img src="'+FURL[c.id]+'" alt="" style="width:24px;height:16px;margin-right:6px">♪<input type="file" accept="audio/*" data-c="'+c.id+'"></label>'}).join('');renderUnm()}
-$('rows').addEventListener('input',function(e){var c=e.target.getAttribute('data-c');if(!c)return;S.gift[c]=e.target.value.slice(0,30);save('ul-set2',S)});
+$('rows').addEventListener('input',function(e){var c=e.target.getAttribute('data-c'),l=e.target.getAttribute('data-l');if(c)S.gift[c]=e.target.value.slice(0,120);if(l){S.label=S.label||{};S.label[l]=e.target.value.slice(0,20)}save('ul-set3',S);PC={}});
 $('aus').addEventListener('change',function(e){var c=e.target.getAttribute('data-c'),f=e.target.files&&e.target.files[0];if(!c||!f)return;if(anthems[c])URL.revokeObjectURL(anthems[c]);anthems[c]=URL.createObjectURL(f);try{if(db)db.transaction('a','readwrite').objectStore('a').put(f,c)}catch(z){}if(auId===c)auId=null;renderSet();leaderCheck(true)});
-$('unm').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.value;if(!g||!c)return;S.gift[c]=g;delete unmatched[g];save('ul-set2',S);renderSet()});
-$('rMin').addEventListener('change',function(e){var old=S.rMin;S.rMin=+e.target.value||10;save('ul-set2',S);if(R.endAt&&!winShown){R.endAt+= (S.rMin-old)*60000;save('ul-round',R)}});
-$('bConn').onclick=function(){S.user=$('tUser').value.replace(/^@/,'').trim();save('ul-set2',S);if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'connect',user:S.user}));setSt('wait','Bağlanıyor @'+S.user)};
+$('unm').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.value;if(!g||!c)return;S.gift[c]=(S.gift[c]?S.gift[c]+', ':'')+g;delete unmatched[g];save('ul-set3',S);PC={};renderSet()});
+$('rMin').addEventListener('change',function(e){var old=S.rMin;S.rMin=+e.target.value||10;save('ul-set3',S);if(R.endAt&&!winShown){R.endAt+= (S.rMin-old)*60000;save('ul-round',R)}});
+$('bConn').onclick=function(){S.user=$('tUser').value.replace(/^@/,'').trim();save('ul-set3',S);if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'connect',user:S.user}));setSt('wait','Bağlanıyor @'+S.user)};
 $('bWipe').onclick=function(){wins={};save('ul-wins',wins)};
 $('bSet').onclick=function(){stopDemo();renderSet();$('set').classList.add('show')};
 $('bClose').onclick=function(){$('set').classList.remove('show')};
