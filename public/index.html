@@ -217,7 +217,8 @@ var TRN={'rose':'Gül','ice cream cone':'Dondurma','heart me':'Kalp','coffee':'K
 var GIMG={};function gn(s){return String(s||'').toLowerCase().replace(/\s+/g,' ').trim()}   // isim(küçük harf) -> Image (TikTok'tan gelen gerçek ikon)
 function setGiftImg(name,url){var k=gn(name);if(!url||GIMG[k])return;var im=new Image();im.src=url;GIMG[k]=im}
 function giftLabel(cid){return (S.label&&S.label[cid])||aliases(cid)[0]||'—'}
-function drawGiftIcon(cid,cx,cy,s){var al=aliases(cid);for(var i=0;i<al.length;i++){var im=GIMG[al[i]];if(im&&im.complete&&im.naturalWidth){x.drawImage(im,cx-s/2,cy-s/2,s,s);return}}
+var GL={};['rose','love','tiktok','livefest','ice','gg'].forEach(function(k){var im=new Image();im.onload=function(){PC={}};im.src='gifts/'+k+'.png?v=4';GL[k]=im});
+function drawGiftIcon(cid,cx,cy,s){var li=GL[ICON[cid]];if(li&&li.complete&&li.naturalWidth){x.drawImage(li,cx-s/2,cy-s/2,s,s);return}var al=aliases(cid);for(var i=0;i<al.length;i++){var im=GIMG[al[i]];if(im&&im.complete&&im.naturalWidth){x.drawImage(im,cx-s/2,cy-s/2,s,s);return}}
  var k=ICON[cid];x.save();x.textAlign='center';x.textBaseline='middle';
  if(k==='gg'){x.font='italic 900 '+(s*.62)+'px Rubik,Arial Black,sans-serif';var g=x.createLinearGradient(cx-s/2,0,cx+s/2,0);g.addColorStop(0,'#ff5fa2');g.addColorStop(.5,'#ffd23f');g.addColorStop(1,'#ff5fa2');x.lineWidth=s*.12;x.strokeStyle='#4b2a8a';x.strokeText('GG',cx,cy+s*.04);x.fillStyle=g;x.fillText('GG',cx,cy+s*.04)}
  else if(k==='tiktok'||k==='livefest'){var r=s/2;if(k==='livefest'){var g2=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);g2.addColorStop(0,'#fe2c55');g2.addColorStop(1,'#25f4ee');x.fillStyle=g2;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(cx,cy,r*.78,0,7);x.fill()}else{x.fillStyle='#e9dcff';x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
@@ -267,7 +268,7 @@ function rr(x0,y0,w,h,r){x.beginPath();x.moveTo(x0+r,y0);x.lineTo(x0+w-r,y0);x.q
 function fit(s,w){while(s.length>2&&x.measureText(s).width>w)s=s.slice(0,-2)+'…';return s}
 var PC={};
 function panel(c,rank){
- var pad=Math.max(3,LH*.08),h=LH-pad*2,w=PW-4,k=king(c.id),key=[R.score[c.id]|0,rank===0,k,R.members[c.id]|0,wins[c.id]|0,S.gift[c.id],aliases(c.id).some(function(a){return ok(GIMG[a])})?1:0,S.label&&S.label[c.id],ok(FL[c.id])?1:0,PW,LH].join('|');
+ var pad=Math.max(3,LH*.08),h=LH-pad*2,w=PW-4,k=king(c.id),key=[R.score[c.id]|0,rank===0,k,R.members[c.id]|0,wins[c.id]|0,S.gift[c.id],aliases(c.id).some(function(a){return ok(GIMG[a])})?1:0,ok(GL[ICON[c.id]])?1:0,S.label&&S.label[c.id],ok(FL[c.id])?1:0,PW,LH].join('|');
  var pc=PC[c.id];
  if(!pc||pc.key!==key){
   var cvs=pc?pc.c:document.createElement('canvas');cvs.width=Math.round((PW+2)*DPR);cvs.height=Math.round(LH*DPR);var g=cvs.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,PW+2,LH);
@@ -277,7 +278,7 @@ function panel(c,rank){
   var fh=Math.min(16,h*.28),fw=fh*1.5,lx=8,ty=pad+h*.08;
   if(ok(FL[c.id]))x.drawImage(FL[c.id],lx,ty,fw,fh);
   x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#fff';x.font='400 '+Math.max(12,Math.min(19,h*.3))+'px Anton,Impact,sans-serif';x.fillText(fit(String(R.score[c.id]|0),w-fw-12),lx+fw+5,ty+fh*.95);
-  var gs=Math.min(30,h*.42),gy=pad+h*.6;
+  var gs=Math.min(40,h*.5),gy=pad+h*.6;
   drawGiftIcon(c.id,w/2+2,gy-gs*.08,gs);
   x.fillStyle='rgba(255,255,255,.85)';x.font='700 '+Math.max(8,Math.min(10,h*.17))+'px Rubik,sans-serif';
   x.fillText(fit((k?'👑'+k:'👥'+(R.members[c.id]|0))+((wins[c.id]|0)?' 🏆'+wins[c.id]:''),w-10),lx,pad+h*.93);
