@@ -214,7 +214,7 @@ var _sg=0;function sGift(big){var n=Date.now();if(n-_sg<300&&!big)return;_sg=n;t
 function sCheer(){if(!ac)return;try{var len=ac.sampleRate*1.2,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++){var env=Math.min(1,i/(ac.sampleRate*.15))*Math.pow(1-i/len,1.5);d[i]=(Math.random()*2-1)*env*(.6+.4*Math.sin(i/900))}var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;f.Q.value=.6;var g=ac.createGain();g.gain.value=.06;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
 function fanfare(){[523,659,784,1047,784,1047].forEach(function(f,k){tone(f,k*.15,.32,'triangle',.03)})}
 var au=new Audio();au.loop=true;var auId=null,fadeT=null,anthems={},serverMusic={};
-function src(id){return anthems[id]||serverMusic[id]||null}
+function src(id){return anthems[id]||(serverMusic[id]?serverMusic[id]+'?v=2':null)}
 function playAnthem(id){if(auId===id)return;clearInterval(fadeT);
  function go(){auId=id;var s=id&&src(id);if(!s){au.pause();return}au.src=s;au.volume=0;var p=au.play();if(p&&p.catch)p.catch(function(){});var v=0;fadeT=setInterval(function(){v=Math.min(.4,v+.04);au.volume=v;if(v>=.4)clearInterval(fadeT)},60)}
  if(!au.paused&&au.volume>0){var v=au.volume;fadeT=setInterval(function(){v=Math.max(0,v-.15);au.volume=v;if(v<=0){clearInterval(fadeT);go()}},50)}else go()}
