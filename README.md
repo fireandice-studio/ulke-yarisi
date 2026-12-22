@@ -5,8 +5,8 @@ Azerbaycan (atlar). Gerçekçi koşu animasyonları public/sprites içinde.
 
 ## Kurallar (ekranda yazar)
 - 1 jeton = ülkene 3 puan (son 30 saniyede x2)
-- 100 beğeni = 1 puan (yorumda ülkesini yazıp takıma katılanların beğenileri sayılır)
-- Yorumda ülke adı yazan o takıma katılır; takımdaki biri herhangi bir hediye atarsa puan takımına gider
+- Bir ülkenin hediyesini atan o ülkenin takımına girer; sonra listede olmayan bir hediye atarsa puan takımına gider
+- TikTok kuralları nedeniyle yorumla takıma katılma ve beğeni puanı yoktur
 - Tur 10 dakika (Ayarlar'dan 5/3/15). Tur sonunda kazanan, turun kralı ve galibiyet sayısı gösterilir,
   12 saniye sonra yeni tur başlar.
 

@@ -104,7 +104,7 @@ button,input,select{font:inherit}
 <body>
 <div id="app">
 <div id="top"><span id="round">TUR 1</span><span id="timer">10:00</span><span id="st"><i></i><span id="stT">Bağlantı yok</span></span></div>
-<div id="rules"><span>🎁 1 jeton = ülkene 3 puan</span><span class="lk">❤️ 100 beğeni = 1 puan</span><span class="cm">💬 Ülkeni yaz, takımına katıl</span></div>
+<div id="rules"><span>🎁 1 jeton = ülkene 3 puan</span></div>
 <div id="x2bar">🔥 SON 30 SANİYE · HEDİYELER x2 🔥</div>
 <div id="stage"><canvas id="cv"></canvas></div>
 <div id="tops"><div>🥇 —</div><div>🥈 —</div><div>🥉 —</div></div>
@@ -118,7 +118,7 @@ button,input,select{font:inherit}
 
 <div class="ov show" id="start">
 <h2>ÜLKELER<br>YARIŞI</h2>
-<p>Hediyeler, beğeniler ve yorumlar otomatik sayılır. Her tur 10 dakika, son 30 saniyede hediyeler x2!</p>
+<p>Hediyeler otomatik sayılır. Her tur 10 dakika, son 30 saniyede hediyeler x2!</p>
 <button class="big" id="bGo">DOKUN VE BAŞLA</button>
 <div id="load">Hayvanlar yükleniyor…</div>
 </div>
@@ -394,7 +394,7 @@ function setSt(cls,t){$('st').className=cls;$('stT').textContent=t}
 function connectWs(){try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){setSt('bad','Sunucu yok');return}
  ws.onopen=function(){setSt('wait','Sunucu bağlı');if(S.user)ws.send(JSON.stringify({t:'connect',user:S.user}))};
  ws.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(z){return}
-  if(m.t==='gift'){setGiftImg(m.name,m.img);onGift(m)}else if(m.t==='gifts'){(m.list||[]).forEach(function(g){setGiftImg(g.name,g.img)})}else if(m.t==='like')onLike(m);else if(m.t==='chat')onChat(m);
+  if(m.t==='gift'){setGiftImg(m.name,m.img);onGift(m)}else if(m.t==='gifts'){(m.list||[]).forEach(function(g){setGiftImg(g.name,g.img)})}
   else if(m.t==='state'){var u=m.user?'@'+m.user:'';if(m.state==='live')setSt('live','Canlı '+u);else if(m.state==='connecting')setSt('wait','Bağlanıyor '+u);else if(m.state==='idle')setSt('wait','Kullanıcı adı gir');else setSt('bad','Yayın yok '+u)}};
  ws.onclose=function(){setSt('bad','Sunucu koptu');clearTimeout(wsT);wsT=setTimeout(connectWs,3000)}}
 if(location.protocol!=='file:')connectWs();else setSt('bad','Sunucusuz mod');
