@@ -57,6 +57,21 @@ function retry() {
   retryT = setTimeout(connect, 20000); // yayın kapalıysa 20 sn'de bir tekrar dener
 }
 
+// TikTok'un güncel hediye listesi: ad, jeton ve gerçek resim
+function loadGifts(c) {
+  const f = c.fetchAvailableGifts || c.getAvailableGifts;
+  if (!f) return;
+  Promise.resolve().then(() => f.call(c)).then(res => {
+    const list = Array.isArray(res) ? res : ((res && (res.gifts || (res.data && res.data.gifts))) || []);
+    if (!list.length) return;
+    list.forEach(x => { catalog[String(x.id)] = x; });
+    const pic = o => { const l = o && (o.url_list || o.urlList); return Array.isArray(l) ? (l[0] || '') : ''; };
+    giftList = list.map(x => ({ id: String(x.id), name: x.name, dia: x.diamond_count || x.diamondCount || 0, img: pic(x.image) || pic(x.icon) }));
+    console.log('[hediye listesi]', giftList.length);
+    send({ t: 'gifts', list: giftList });
+  }).catch(e => console.log('[hediye listesi alınamadı]', String((e && e.message) || e).slice(0, 120)));
+}
+
 function connect() {
   clearTimeout(retryT);
   if (conn) { const old = conn; conn = null; try { Promise.resolve(old.disconnect()).catch(() => {}); } catch (e) {} }
@@ -95,16 +110,11 @@ function connect() {
     .then(() => {
       if (c !== conn) return;
       setState('live');
-      const f = c.fetchAvailableGifts || c.getAvailableGifts;
-      if (f) Promise.resolve(f.call(c)).then(list => {
-        (list || []).forEach(x => { catalog[String(x.id)] = x; });
-        giftList = (list || []).map(x => ({ id: x.id, name: x.name, dia: x.diamond_count,
-          img: (x.image && x.image.url_list && x.image.url_list[0]) || (x.icon && x.icon.url_list && x.icon.url_list[0]) || '' }));
-        send({ t: 'gifts', list: giftList });
-      }).catch(() => {});
+      loadGifts(c);
     })
     .catch(e => {
       if (c !== conn) return;
+      if (!giftList.length) loadGifts(c); // yayın kapalıyken de hediye resimlerini almayı dener
       setState('offline', String((e && e.message) || e).slice(0, 160));
       retry();
     });
@@ -127,6 +137,6 @@ wss.on('connection', ws => {
 });
 
 server.listen(process.env.PORT || 3000, () => {
-  console.log('Takımlar Yarışıyor çalışıyor, port', process.env.PORT || 3000);
+  console.log('Sivilce Ustası çalışıyor, port', process.env.PORT || 3000);
   connect();
 });
