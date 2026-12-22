@@ -4,7 +4,7 @@
 
 ## Kurallar
 - 1 jeton = 3 puan, son 30 saniyede x2 (6 puan)
-- Hediyeler: Fenerbahçe TikTok, Galatasaray Gül, Beşiktaş Seni seviyorum, Trabzonspor GG, Amedspor LIVE FEST
+- Hediyeler: Fenerbahçe TikTok, Galatasaray GG, Beşiktaş Seni seviyorum, Trabzonspor Gül, Amedspor LIVE FEST
 - Takımın hediyesini atan o takıma girer; listede olmayan bir hediye atarsa puan kendi takımına gider
 - Süre bitince 4 saniye daha yoldaki hediyeler sayılır; kazanan ekranında gelen hediye yeni tura yazılır
 - Yorum ve beğeni puan vermez (TikTok kuralları)
