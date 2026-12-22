@@ -335,7 +335,7 @@ function king(cid){var best=null,bv=0;for(var n in R.gifters){var g=R.gifters[n]
 function tops(){var arr=[];for(var n in R.gifters)arr.push([n,R.gifters[n]]);arr.sort(function(a,b){return b[1].p-a[1].p});var md=['🥇','🥈','🥉'];
  $('tops').innerHTML=md.map(function(m,i){var a=arr[i];return '<div>'+m+(a?'<img src="'+FURL[a[1].c]+'" alt="">'+esc(a[1].n||a[0].split('|')[0])+'<b>'+a[1].p+'</b>':' —')+'</div>'}).join('')}
 function x2(){return R.endAt&&R.endAt-Date.now()<=30000&&R.endAt>Date.now()}
-function addScore(cid,pts,who,isGift,big){
+function addScore(cid,pts,who,isGift,big){if(isGift)lastGiftAt=Date.now();
  if(winShown||!byId[cid])return;
  R.score[cid]=(R.score[cid]|0)+pts;
  if(who&&isGift){var gk=who+'|'+cid,g=R.gifters[gk]||(R.gifters[gk]={n:who,p:0,c:cid});g.p+=pts;tops()}
@@ -417,7 +417,12 @@ function spkStatus(){var r=ranked(),a=r[0],b=r[1];if(!(R.score[a.id]|0))return;
  lines.push(NAME[a.id]+' '+(R.score[a.id]|0)+' puanla önde. '+NAME[b.id]+' takipte!');
  if(Math.random()<.3)lines.push('Azerbaycan, Hindistan, Türkmenistan ve Filistin de yarışta, her hediye sıralamayı değiştirebilir!');
  say(rnd(lines),0)}
-setInterval(function(){if(!winShown&&R.endAt&&Date.now()-lastStatus>70000){lastStatus=Date.now();spkStatus()}},5000);
+var lastGiftAt=0,lastWelcome=0;
+var WELCOME=['Hoş geldiniz! Ülkeler yarışıyor. Ülkenin hediyesini gönder, hayvanını öne geçir!','Yeni gelenler hoş geldiniz! Her hediye ülkene üç puan. Son otuz saniyede hediyeler iki kat!','Türkiye TikTok hediyesiyle, Kürdistan LIVE FEST hediyesiyle ilerliyor. Filistin gül, Hindistan GG, Türkmenistan seni seviyorum, Azerbaycan dondurma ile!','Hoş geldiniz! Bu turun kazananı henüz belli değil. Ülkenin hediyesini gönder, yarışı sen değiştir!'];
+function spkWelcome(){say(WELCOME[(lastWelcome++)%WELCOME.length],0)}
+setInterval(function(){if(winShown||!R.endAt)return;var n=Date.now();
+ if(n-lastGiftAt>40000&&n-lastStatus>45000){lastStatus=n;spkWelcome()}
+ else if(n-lastStatus>70000){lastStatus=n;if(Math.random()<.35)spkWelcome();else spkStatus()}},5000);
 
 /* ================= sunucu ================= */
 var ws=null,wsT=null;
@@ -448,7 +453,7 @@ $('bDemo').onclick=function(){if(demoT){stopDemo();return}
 $('stage').addEventListener('click',function(e){var r=$('stage').getBoundingClientRect(),row=Math.floor((e.clientY-r.top)/(r.height/C.length));C.forEach(function(c){if(Math.round(L[c.id].row)===row)addScore(c.id,3,null,true,false)})});
 $('bGo').onclick=function(){try{ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}
  au.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=au.play();if(p&&p.catch)p.catch(function(){});
- try{var u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0)}catch(e){}$('start').classList.remove('show');if(!R.endAt||R.endAt<Date.now()-60000)startRound();auId=null;leaderCheck(true)};
+ try{var u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0)}catch(e){}setTimeout(spkWelcome,2500);lastStatus=Date.now();$('start').classList.remove('show');if(!R.endAt||R.endAt<Date.now()-60000)startRound();auId=null;leaderCheck(true)};
 $('bNext').onclick=function(){if(winShown)nextRound();else endRound()};
 $('bNew').onclick=function(){nextRound()};
 $('bLive').onclick=function(){$('app').classList.toggle('live');$('bLive').classList.toggle('on')};
