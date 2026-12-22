@@ -34,6 +34,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 .ov h2{font:400 42px/1.05 Anton,Impact,sans-serif;margin:0 0 10px;color:#ffd23f}.ov h4{margin:22px 0 8px}
 .ov p{margin:0 0 16px;line-height:1.45;color:#c9d6ea;font-size:15px}
 button.b{border:0;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15px;background:#24395c;color:#fff;margin:0 6px 8px 0}button.go{background:#ffd23f;color:#14102b;font-size:20px;padding:16px 34px;margin:0}
+.rg{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:700;font-size:14px}.rg span{flex:0 0 90px}.rg input{flex:1;height:34px;touch-action:none}
+#mList div{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}#mList span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mList .on{color:#ffd23f;font-weight:800}#mList button{border:0;border-radius:10px;background:#24395c;color:#fff;padding:9px 12px;font-weight:700}
 input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #39527c;background:#13233d;color:#fff;font-size:16px;-webkit-user-select:text;user-select:text}
 </style></head><body>
 <canvas id="bg"></canvas><canvas id="cv"></canvas>
@@ -46,6 +48,11 @@ input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #39
 <h4>TikTok kullanıcı adı</h4><input type="text" id="user" autocapitalize="off" autocorrect="off">
 <h4>Ekrandaki hediyeler</h4><p>Resme basıp TikTok'taki doğru hediyeyi seç. Listede olmayan hediyeler jetonu kadar ekler.</p><div id="slots"></div><div id="pick"></div><button class="b" id="bList" style="margin-top:12px">Ekranda hediyeler: açık</button>
 <h4>Dene</h4><button class="b" data-t="join">Biri girdi</button><span id="tst"></span>
+<h4>Müzik</h4><p>Telefonundan mp3 seç, birden fazla olabilir. Sırayla çalar, bu telefonda saklanır.</p>
+<label class="b" style="display:inline-block;border-radius:14px;padding:13px 18px;font-weight:800;font-size:15px;background:#24395c;margin:0 6px 8px 0">+ Müzik ekle<input type="file" id="mFile" multiple style="display:none"></label><button class="b" id="mPlay">▶ Çal</button><button class="b" id="mNext">⏭ Sonraki</button>
+<p id="mMsg" style="margin:4px 0 8px"></p><div id="mList"></div>
+<div class="rg"><span>Müzik sesi</span><input type="range" id="mVol" min="0" max="100"></div>
+<div class="rg"><span>Oyun sesi</span><input type="range" id="sVol" min="0" max="100"></div>
 <h4>Oyun</h4><button class="b" id="bSnd">Ses: açık</button><button class="b" id="bRes">Sıfırla</button>
 <p></p><button class="b go" id="bOk">TAMAM</button></div>
 <script>
@@ -53,7 +60,7 @@ input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #39
 var $=function(i){return document.getElementById(i)},UNIT=1000,START=100000,GOAL=20,MAXD=900;
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var S=load('sv3-set',{});if(!S.user)S.user=(load('tk-set',{})||{}).user||'fireandice.live';if(S.snd==null)S.snd=true;if(S.list==null)S.list=true;
+var S=load('sv3-set',{});if(!S.user)S.user=(load('tk-set',{})||{}).user||'fireandice.live';if(S.snd==null)S.snd=true;if(S.list==null)S.list=true;if(S.sv==null)S.sv=45;if(S.mv==null)S.mv=35;
 var G=load('sv4-game',null)||{n:START,w:0},shown=G.n;
 if(!(G.n>0)){G.n=START;shown=G.n}
 var cv=$('cv'),x=cv.getContext('2d'),bg=$('bg'),b=bg.getContext('2d'),W=0,H=0,D=1;
@@ -128,14 +135,34 @@ function gift(m){var c=(+m.dia||1)*(+m.count||1),nk=String(m.nick||m.uid||'').sl
   tags.push({x:p.x,y:p.y,n:nk,l:c>=100?6:4,b:c>=100?1:0});if(tags.length>4)tags.shift();bits(p.x,p.y,Math.min(60,14+c),['#2a1712','#4b2a20','#120a08'],c>=100?420:240,5);shake=c>=100?22:c>=10?13:8;wince=1.6;sBad(c)}}
 var seen={};function hello(m){var k=m.kind+m.uid;if(seen[k])return;seen[k]=1;var n=String(m.nick).slice(0,18);if(m.kind==='follow'){feed('❤️ Sağ ol @'+n,'hi');return}feed('👋 Hoş geldin @'+n,'hi');}
 // ses
-var ac=null,lastT=0;function au(){if(!ac)try{ac=new(window.AudioContext||webkitAudioContext)()}catch(e){}if(ac&&ac.state!=='running')ac.resume()}
-function tone(f,f2,t,v,ty,dl){if(!ac||!S.snd)return;var n=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f2,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+t)}
-var hg=null;function hum(on){if(!ac)return;if(!hg){var o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter();hg=ac.createGain();hg.gain.value=0;o.type='sawtooth';o.frequency.value=118;o2.type='sawtooth';o2.frequency.value=121;f.type='lowpass';f.frequency.value=620;o.connect(f);o2.connect(f);f.connect(hg);hg.connect(ac.destination);o.start();o2.start()}hg.gain.setTargetAtTime(on&&S.snd?.05:0,ac.currentTime,.05)}
+var ac=null,lastT=0,sfx=null,mg=null;function vol(){if(sfx)sfx.gain.value=Math.pow(S.sv/100,1.5);if(mg)mg.gain.value=Math.pow(S.mv/100,1.5)}
+function au(){if(!ac)try{ac=new(window.AudioContext||webkitAudioContext)()}catch(e){}if(ac&&!sfx){sfx=ac.createGain();sfx.connect(ac.destination);vol()}if(ac&&ac.state!=='running')ac.resume()}
+function tone(f,f2,t,v,ty,dl){if(!ac||!S.snd)return;var n=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f2,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(sfx||ac.destination);o.start(n);o.stop(n+t)}
+var hg=null;function hum(on){if(!ac)return;if(!hg){var o=ac.createOscillator(),o2=ac.createOscillator(),f=ac.createBiquadFilter();hg=ac.createGain();hg.gain.value=0;o.type='sawtooth';o.frequency.value=118;o2.type='sawtooth';o2.frequency.value=121;f.type='lowpass';f.frequency.value=620;o.connect(f);o2.connect(f);f.connect(hg);hg.connect(sfx||ac.destination);o.start();o2.start()}hg.gain.setTargetAtTime(on&&S.snd?.05:0,ac.currentTime,.05)}
 function tick(){var n=performance.now();if(n-lastT<38)return;lastT=n;tone(rnd(1500,2300),900,.035,.09,'triangle')}
 function sPop(k){tone(260*rnd(.9,1.15)/k,70,.13*k,.45);tone(900,220,.05,.16,'square')}
 function sBad(c){if(c>=100)tone(90,30,.9,.5,'sawtooth');tone(150,420,.22,.3,'sawtooth');tone(420,110,.35,.28,'sawtooth',.2)}
 function sHelp(){[523,659,784,1047].forEach(function(f,i){tone(f,f,.16,.2,'triangle',i*.07)})}
 function sWin(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,f,.26,.26,'triangle',i*.12);tone(f/2,f/2,.26,.16,'square',i*.12)})}
+// müzik: telefondan seçilen dosyalar
+var ma=new Audio(),songs=[],mi=0,mOn=S.mOn!==false,mdb=null,murl=null;ma.preload='auto';ma.setAttribute('playsinline','');
+function msg(t){$('mMsg').textContent=t}
+function mdbDo(f){if(mdb)try{f(mdb.transaction('m','readwrite').objectStore('m'))}catch(e){}}
+try{var rq=indexedDB.open('sv-muzik',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('m',{keyPath:'id'})};rq.onsuccess=function(){mdb=rq.result;var q=mdb.transaction('m').objectStore('m').getAll();q.onsuccess=function(){songs=(q.result||[]).concat(songs);mDraw()}}}catch(e){}
+function mPlay(i){if(!songs.length){msg('Önce müzik ekle.');return}au();mi=((i%songs.length)+songs.length)%songs.length;
+ // iPhone'da ses düzeyi ancak bu yolla ayarlanabiliyor
+ if(ac&&!mg)try{var src=ac.createMediaElementSource(ma);mg=ac.createGain();src.connect(mg);mg.connect(ac.destination);vol()}catch(e){}
+ if(murl)URL.revokeObjectURL(murl);murl=URL.createObjectURL(songs[mi].b);ma.src=murl;var p=ma.play();mOn=S.mOn=true;save('sv3-set',S);
+ if(p&&p.then)p.then(function(){msg('Çalıyor: '+songs[mi].n);mDraw()}).catch(function(e){if(e&&e.name==='AbortError')return;msg(e&&e.name==='NotAllowedError'?'Hazır. ▶ Çal\'a bas.':'Bu dosya çalınamadı ('+((e&&e.name)||'hata')+').');mDraw()});mDraw()}
+function mStop(){ma.pause();mOn=S.mOn=false;save('sv3-set',S);msg('Müzik durdu.');mDraw()}
+ma.onended=function(){mPlay(mi+1)};
+function mDraw(){$('mPlay').textContent=ma.paused?'▶ Çal':'⏸ Durdur';$('mList').innerHTML=songs.map(function(q,i){return '<div><span class="'+(i===mi&&!ma.paused?'on':'')+'">♪ '+esc(q.n)+'</span><button data-i="'+i+'">▶</button><button data-x="'+i+'">Sil</button></div>'}).join('')}
+$('mFile').onchange=function(e){var l=[].slice.call(e.target.files||[]),k=0,bad=0;if(!l.length)return;msg('Ekleniyor…');Promise.all(l.map(function(f){var x=(f.name.split('.').pop()||'').toLowerCase(),T={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg'};if(!/^audio\//.test(f.type)&&!T[x]){bad++;return}
+  return new Response(f).arrayBuffer().then(function(b){var o={id:Date.now()+'-'+Math.random(),n:f.name.replace(/\.[a-z0-9]+$/i,''),b:new Blob([b],{type:/^audio\//.test(f.type)?f.type:T[x]})};songs.push(o);k++;mdbDo(function(st){st.put(o)})}).catch(function(){bad++})})).then(function(){e.target.value='';mDraw();if(k&&ma.paused)mPlay(songs.length-k);else msg(k+' müzik eklendi.'+(bad?' '+bad+' dosya ses dosyası değil.':''))})};
+$('mPlay').onclick=function(){ma.paused?mPlay(mi):mStop()};$('mNext').onclick=function(){mPlay(mi+1)};
+$('mList').onclick=function(e){var i=e.target.getAttribute('data-i'),x=e.target.getAttribute('data-x');if(i!=null)mPlay(+i);if(x!=null){x=+x;var o=songs.splice(x,1)[0];mdbDo(function(st){st.delete(o.id)});if(x===mi&&!ma.paused){if(songs.length)mPlay(x);else ma.pause()}else if(x<mi)mi--;mDraw()}};
+$('mVol').value=S.mv;$('sVol').value=S.sv;$('mVol').oninput=function(){S.mv=+this.value;vol();save('sv3-set',S)};$('sVol').oninput=function(){S.sv=+this.value;au();vol();save('sv3-set',S)};$('sVol').onchange=function(){sPop(1)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&running){au();if(mOn&&songs.length&&ma.src&&ma.paused)ma.play().catch(function(){})}});
 // çizim
 function face(dt){var s=F.s,X=F.cx,Y=F.cy,k=SK[(G.w-(winning?1:0))%SK.length];
  [-1,1].forEach(function(d){var ex=X+d*64*s,ey=Y-46*s,op=Math.max(.06,(mood>.5?.75:1)*(1-Math.min(1,blink+(wince>0?Math.min(1,wince)*.72:0))));
@@ -194,7 +221,7 @@ var ws=null,wt=0;function conn(force){try{ws&&(ws.onclose=null,ws.close())}catch
  ws.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(z){return}if(m.t==='gift'){if(running)gift(m);else pend.push(m)}else if(m.t==='hello')hello(m);else if(m.t==='gifts')gifts(m.list);else if(m.t==='state'){var q=m.state;$('st').textContent='Bağlantı: '+({live:'yayına bağlı ✓',connecting:'bağlanıyor…',idle:'kullanıcı adı gir'}[q]||'yayın kapalı, bekleniyor')}};
  ws.onclose=function(){$('st').textContent='Bağlantı: koptu, yeniden deneniyor';clearTimeout(wt);wt=setTimeout(function(){conn()},3000)}}
 setInterval(function(){if(ws&&ws.readyState===1)ws.send('{"t":"ping"}')},25000);
-$('bGo').onclick=function(){au();running=true;$('start').classList.remove('show');pend.splice(0).forEach(gift)};
+$('bGo').onclick=function(){au();if(mOn&&songs.length)mPlay(mi);running=true;$('start').classList.remove('show');pend.splice(0).forEach(gift)};
 $('gear').onclick=function(){$('user').value=S.user;$('pick').innerHTML='';$('set').classList.add('show')};
 $('bOk').onclick=function(){var u=$('user').value.replace(/^@/,'').trim(),dg=u&&u!==S.user;if(u)S.user=u;save('sv3-set',S);glist();$('set').classList.remove('show');if(dg)conn(true)};
 $('bSnd').onclick=function(){S.snd=!S.snd;save('sv3-set',S);sl()};function sl(){$('bSnd').textContent='Ses: '+(S.snd?'açık':'kapalı')}
