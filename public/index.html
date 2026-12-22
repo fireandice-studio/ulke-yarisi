@@ -63,6 +63,10 @@ button,input,select{font:inherit}
 #gpop .p{font-family:Anton,Impact,sans-serif;font-size:24px;line-height:1.1;color:var(--gold);display:flex;align-items:center;justify-content:center}
 
 #gpop.show{animation:ban 2.2s}
+#hello{position:absolute;right:6px;top:6px;max-width:58%;text-align:right;pointer-events:none;z-index:5;opacity:0;transform:translateX(16px);transition:opacity .25s,transform .25s}
+#hello.show{opacity:1;transform:none}
+#hello span{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 11px;border-radius:99px;background:#2b0f3d;border:2px solid var(--gold);font-weight:800;font-size:12px}
+#hello.follow span{border-color:var(--hot)}
 .shake{animation:shake .45s}
 @keyframes shake{20%{transform:translate(5px,-4px)}40%{transform:translate(-5px,3px)}60%{transform:translate(4px,3px)}80%{transform:translate(-3px,-2px)}}
 
@@ -106,7 +110,7 @@ button,input,select{font:inherit}
 <div id="top"><span id="round">TUR 1</span><span id="timer">10:00</span><span id="st"><i></i><span id="stT">Bağlantı yok</span></span></div>
 <div id="rules"><span>🎁 1 jeton = takımına 3 puan</span></div>
 <div id="x2bar">🔥 SON 30 SANİYE · HEDİYELER x2 🔥</div>
-<div id="stage"><canvas id="cv"></canvas></div>
+<div id="stage"><canvas id="cv"></canvas><div id="hello"><span></span></div></div>
 <div id="tops"><div>🥇 —</div><div>🥈 —</div><div>🥉 —</div></div>
 <div id="bar">
 <button id="bSet">⚙ Ayarlar</button>
@@ -416,13 +420,22 @@ $('vos').addEventListener('click',function(e){var r=e.target.getAttribute('data-
   m.onstop=function(){st.getTracks().forEach(function(t){t.stop()});rec=null;putVoice(r,new Blob(ch,{type:m.mimeType}));auId=null;leaderCheck(true)};
   m.start();renderVo()}).catch(function(){rec=null;e.target.textContent='Mikrofon izni yok'})});
 
+/* ================= hoş geldin / takip teşekkürü (puan vermez) ================= */
+var hq=[],hSeen={},hBusy=false;
+function onHello(m){var k=m.kind+':'+m.uid;if(hSeen[k])return;hSeen[k]=1;if(m.kind==='follow')hq.unshift(m);else hq.push(m);nextHello()}
+function nextHello(){if(hBusy||!hq.length)return;hBusy=true;var m=hq.shift(),t;
+ if(m.kind==='follow')t='❤️ Takip için sağ ol @'+m.nick;
+ else{t='👋 Hoş geldin @'+m.nick;if(hq.length>=4){var j=hq.filter(function(a){return a.kind!=='follow'}).length;hq=hq.filter(function(a){return a.kind==='follow'});if(j)t+=' ve '+j+' kişi'}}
+ var e=$('hello');e.firstChild.textContent=t;e.className='show'+(m.kind==='follow'?' follow':'');
+ setTimeout(function(){e.classList.remove('show');setTimeout(function(){hBusy=false;nextHello()},300)},3000)}
+
 /* ================= sunucu ================= */
 var ws=null,wsT=null;
 function setSt(cls,t){$('st').className=cls;$('stT').textContent=t}
 function connectWs(){try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){setSt('bad','Sunucu yok');return}
  ws.onopen=function(){setSt('wait','Sunucu bağlı');if(S.user)ws.send(JSON.stringify({t:'connect',user:S.user}))};
  ws.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(z){return}
-  if(m.t==='gift'){stopDemo();setGiftImg(m.name,m.img);onGift(m)}else if(m.t==='gifts'){(m.list||[]).forEach(function(g){setGiftImg(g.name,g.img)})}
+  if(m.t==='gift'){stopDemo();setGiftImg(m.name,m.img);onGift(m)}else if(m.t==='hello')onHello(m);else if(m.t==='gifts'){(m.list||[]).forEach(function(g){setGiftImg(g.name,g.img)})}
   else if(m.t==='state'){var u=m.user?'@'+m.user:'';if(m.state==='live')setSt('live','Canlı '+u);else if(m.state==='connecting')setSt('wait','Bağlanıyor '+u);else if(m.state==='idle')setSt('wait','Kullanıcı adı gir');else setSt('bad','Yayın yok '+u)}};
  ws.onclose=function(){setSt('bad','Sunucu koptu');clearTimeout(wsT);wsT=setTimeout(connectWs,3000)}}
 if(location.protocol!=='file:')connectWs();else setSt('bad','Sunucusuz mod');
