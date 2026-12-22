@@ -21,3 +21,9 @@ test('eski kütüphane alanları da okunur', () => {
   const p = parse({ giftId: 1, userId: '9', nickname: 'V', repeatCount: 2, giftDetails: { giftName: 'GG', giftType: 1, diamondCount: 1 } });
   assert.deepEqual([p.uid, p.nick, p.name, p.type, p.dia, p.count], ['9', 'V', 'GG', 1, 1, 2]);
 });
+
+test('profil fotoğrafı bulunur', () => {
+  assert.equal(parse(ev({ user: { id: '7', avatarThumb: { urlList: ['https://a/t.jpg'] } } })).av, 'https://a/t.jpg');
+  assert.equal(parse(ev({ user: { id: '7', profilePicture: { url: ['https://a/p.jpg'] } } })).av, 'https://a/p.jpg');
+  assert.equal(parse(ev()).av, '');
+});

@@ -89,7 +89,7 @@ function connect() {
     const add = count(p);
     if (add > 0) {
       console.log('[hediye]', p.nick, p.name, 'x' + add, p.dia + ' jeton');
-      send({ t: 'gift', id: p.id, name: p.name, count: add, dia: p.dia, nick: p.nick, uid: p.uid, img: p.img });
+      send({ t: 'gift', id: p.id, name: p.name, count: add, dia: p.dia, nick: p.nick, uid: p.uid, img: p.img, av: p.av });
     }
   });
   // Yayına giren ve takip edenler: yalnızca ekranda selam, puan yok

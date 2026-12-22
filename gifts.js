@@ -2,6 +2,21 @@
 const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 const pic = o => { const l = o && (o.url_list || o.urlList || o.url || o.mUrls); return Array.isArray(l) ? (l[0] || '') : (o && typeof o.giftPictureUrl === 'string' ? o.giftPictureUrl : ''); };
 
+// Profil fotoğrafı: alan adı sürüme göre değişiyor, küçük resimden büyüğe doğru aranır
+function avatar(d) {
+  const u = d.user || {};
+  if (typeof d.profilePictureUrl === 'string' && d.profilePictureUrl) return d.profilePictureUrl;
+  const keys = Object.keys(u).filter(k => /avatar|profile_?pic/i.test(k));
+  const rank = k => /medium/i.test(k) ? 0 : /thumb/i.test(k) ? 1 : /larg/i.test(k) ? 2 : 3;
+  for (const k of keys.sort((a, b) => rank(a) - rank(b))) {
+    const v = u[k];
+    if (typeof v === 'string' && /^https:/.test(v)) return v;
+    const l = pic(v);
+    if (typeof l === 'string' && /^https:/.test(l)) return l;
+  }
+  return '';
+}
+
 // Kütüphanenin yeni (d.gift, d.user.id) ve eski (d.giftDetails, d.userId) alan adlarının ikisini de okur.
 function parse(d, catalog) {
   const g = d.gift || {}, old = d.giftDetails || {}, u = d.user || {};
@@ -18,6 +33,7 @@ function parse(d, catalog) {
     count: Math.max(1, num(d.repeatCount)),
     end: !!num(d.repeatEnd),
     nick: d.nickname || u.nickname || d.uniqueId || u.displayId || u.uniqueId || '',
+    av: avatar(d),
     img: d.giftPictureUrl || pic(g.image) || pic(g.icon) || pic(old.giftImage) || pic(ext.image) || pic(ext.icon) || ''
   };
 }
