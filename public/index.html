@@ -191,8 +191,8 @@ $('bOk').onclick=function(){var u=$('user').value.replace(/^@/,'').trim(),dg=u&&
 $('bSnd').onclick=function(){S.snd=!S.snd;save('sv3-set',S);sl()};function sl(){$('bSnd').textContent='Ses: '+(S.snd?'açık':'kapalı')}
 $('bRes').onclick=function(){G.n=START;G.w=0;shown=START;winning=0;mood=0;pend=[];$('big').classList.remove('show');wt20();tags=[];back();fill(true);$('set').classList.remove('show')};
 // ekrandaki hediyeler: c jeton, a:1 ekler, a:-1 siler
-var SL=[{c:1,a:1,d:['1444192'],n:['live fest 26','live fest'],t:'LIVE FEST',i:'gifts/livefest.png'},{c:10,a:1,n:['kalp','heart'],t:'Kalp',i:'gifts/heart.png'},{c:20,a:1,d:['5658'],n:['perfume','parfüm'],t:'Parfüm',i:'gifts/perfume.png'},{c:100,a:1,d:['5566','5582'],n:['mishka bear','mishka ayı','ayı mishka'],t:'Mishka Bear',e:'🧸'},
-{c:1,a:-1,d:['5269'],n:['tiktok'],t:'TikTok',i:'gifts/tiktok.png'},{c:10,a:-1,d:['8913'],n:['rosa'],t:'Rosa',i:'gifts/rosa.png'},{c:20,a:-1,n:['bouquet','buket','flower bouquet','çiçek buketi'],t:'Buket',i:'gifts/bouquet.png'},{c:100,a:-1,d:['5660','5924'],n:['hand hearts','hand heart','elle kalp','el kalbi'],t:'Elle kalp',e:'🫶'}];
+var SL=[{c:1,a:1,d:['1444192'],n:['live fest 26','live fest'],t:'LIVE FEST',i:'gifts/livefest.png'},{c:10,a:1,n:['kalp','heart'],t:'Kalp',i:'gifts/heart.png'},{c:20,a:1,d:['5658'],n:['perfume','parfüm'],t:'Parfüm',i:'gifts/perfume.png'},{c:100,a:1,d:['5566','5582'],n:['mishka bear','mishka ayı','ayı mishka'],t:'Mishka Bear',i:'gifts/mishka.png'},
+{c:1,a:-1,d:['5269'],n:['tiktok'],t:'TikTok',i:'gifts/tiktok.png'},{c:10,a:-1,d:['8913'],n:['rosa'],t:'Rosa',i:'gifts/rosa.png'},{c:20,a:-1,n:['bouquet','buket','flower bouquet','çiçek buketi'],t:'Buket',i:'gifts/bouquet.png'},{c:100,a:-1,d:['5660','5924'],n:['hand hearts','hand heart','elle kalp','el kalbi'],t:'Elle Kalp',i:'gifts/handheart.png'}];
 var ch=load('sv3-gift',{}),GL=[],cur=-1;
 function low(q){return String(q||'').toLocaleLowerCase('tr').replace(/ı/g,'i').trim()}
 function sl_(k){var q=SL[k],o=ch[k];return{c:q.c,a:q.a,id:o&&o.id,name:o?o.name:q.t,img:(o&&o.img)||q.i,e:q.e}}
