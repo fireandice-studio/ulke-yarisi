@@ -153,6 +153,7 @@ button,input,select{font:inherit}
 <h4>Takım müzikleri</h4>
 <p class="note">Lider takımın müziği çalar. İstersen telefondan başka bir ses dosyası seçebilirsin.</p>
 <div id="aus" class="line"></div>
+<p class="note" id="mus"></p>
 <h4>Test</h4>
 <p class="note">Sahte izleyicilerle oyunu dener. Gerçek yayında açma; sahte puanlar ekler. Bitince "Yeni tur" ile sıfırla.</p>
 <div class="line"><button class="sb" id="bDemo">▶ Demo</button><button class="sb" id="bX2">Son 35 saniyeye git</button></div>
@@ -456,7 +457,16 @@ function renderSet(){renderVo();renderLog();$('rob').checked=!!S.rob;$('spk').ch
  $('rows').innerHTML=C.map(function(c){return '<div class="row"><b>'+c.nm+'</b><input type="text" data-l="'+c.id+'" value="'+esc(giftLabel(c.id))+'" placeholder="Ekranda görünen ad" style="flex:0 1 120px"><input type="text" data-c="'+c.id+'" value="'+esc(S.gift[c.id]||'')+'" placeholder="TikTok adları, virgülle"></div>'}).join('');
  $('aus').innerHTML=C.map(function(c){return '<label class="sb'+(src(c.id)?' ok':'')+'">♪ '+c.nm+'<input type="file" data-c="'+c.id+'"></label>'}).join('');renderUnm()}
 $('rows').addEventListener('input',function(e){var c=e.target.getAttribute('data-c'),l=e.target.getAttribute('data-l');if(c)S.gift[c]=e.target.value.slice(0,120);if(l){S.label=S.label||{};S.label[l]=e.target.value.slice(0,20)}save('tk-set',S);PC={}});
-$('aus').addEventListener('change',function(e){var c=e.target.getAttribute('data-c'),f=e.target.files&&e.target.files[0];if(!c||!f)return;if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg)$/i.test(f.name)){e.target.parentNode.firstChild.textContent='Ses dosyası değil ';return}if(anthems[c])URL.revokeObjectURL(anthems[c]);anthems[c]=URL.createObjectURL(f);try{if(db)db.transaction('a','readwrite').objectStore('a').put(f,c)}catch(z){}if(auId===c)auId=null;renderSet();leaderCheck(true)});
+$('aus').addEventListener('change',function(e){var c=e.target.getAttribute('data-c'),f=e.target.files&&e.target.files[0];if(!c||!f)return;if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg)$/i.test(f.name)){e.target.parentNode.firstChild.textContent='Ses dosyası değil ';return}
+ // Dosyanın kendisi yerine kopyası saklanır; iPhone seçilen dosyaya sonradan erişemeyebilir
+ var ext=(f.name.split('.').pop()||'').toLowerCase(),ty=/^audio\//.test(f.type)?f.type:({m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg'}[ext]||'audio/mpeg');
+ new Response(f).arrayBuffer().then(function(buf){var b=new Blob([buf],{type:ty});if(anthems[c])URL.revokeObjectURL(anthems[c]);anthems[c]=URL.createObjectURL(b);try{if(db)db.transaction('a','readwrite').objectStore('a').put(b,c)}catch(z){}preview(c)}).catch(function(){musMsg('Dosya okunamadı. Dosyalar uygulamasında indirilmiş mi, kontrol et.')})});
+function musMsg(t){$('mus').textContent=t}
+var preT=null;
+function preview(c){clearInterval(fadeT);clearTimeout(preT);renderSet();auId='pre';au.src=src(c);au.volume=.5;musMsg(byId[c].nm+' müziği deneniyor…');
+ var p=au.play();if(p&&p.then)p.then(function(){musMsg('▶ '+byId[c].nm+' müziği çalıyor (10 saniye deneme). Yayında bu takım öne geçince çalar.')}).catch(function(e){musMsg('Çalınamadı ('+((e&&e.name)||'hata')+'). Dosya bozuk ya da desteklenmiyor olabilir.')});
+ preT=setTimeout(function(){if(auId==='pre')playAnthem(leader)},10000)}
+
 $('unm').addEventListener('change',function(e){var g=e.target.getAttribute('data-g'),c=e.target.value;if(!g||!c)return;S.gift[c]=(S.gift[c]?S.gift[c]+', ':'')+g;delete unmatched[g];save('tk-set',S);PC={};renderSet()});
 $('rMin').addEventListener('change',function(e){var old=S.rMin;S.rMin=+e.target.value||10;save('tk-set',S);if(R.endAt&&!winShown){R.endAt+= (S.rMin-old)*60000;save('tk-round',R)}});
 $('bConn').onclick=function(){S.user=$('tUser').value.replace(/^@/,'').trim();save('tk-set',S);if(ws&&ws.readyState===1)ws.send(JSON.stringify({t:'connect',user:S.user,force:true}));setSt('wait','Bağlanıyor @'+S.user)};
