@@ -1,8 +1,2 @@
-Marş dosyalarını bu klasöre ülke koduyla koy (küçük harf):
-ku.mp3  Kürdistan
-tr.mp3  Türkiye
-in.mp3  Hindistan
-tm.mp3  Türkmenistan
-ps.mp3  Filistin
-az.mp3  Azerbaycan
-Lider olan ülkenin marşı çalar.
+Takım müzikleri (özgün tribün davulu, bu oyun için üretildi): fb gs bjk ts amed .mp3
+Değiştirmek için aynı adla yeni mp3 koy. Kulüp marşları telifli olduğu için kullanılmadı.
