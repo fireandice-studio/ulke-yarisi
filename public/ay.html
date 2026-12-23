@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0e0730;color:#fff;fon
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .o{text-shadow:0 2px 3px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.55)}
 #hud{position:absolute;left:0;right:0;top:12.4%;text-align:center;pointer-events:none}
-#hud small{display:block;font-size:14px;letter-spacing:.06em}#km{font-size:42px;line-height:1.08;font-variant-numeric:tabular-nums}
+#hud small{display:block;font-size:14px;letter-spacing:.06em}#km{font-size:38px;line-height:1.08;font-variant-numeric:tabular-nums}
 #hud span{display:inline-block;margin:3px 3px 0;padding:2px 13px;border-radius:99px;background:rgba(8,10,20,.62);font-size:14px;color:#ffd23f}#hud span+span{color:#ff9d8a}
 #kat{position:absolute;left:0;right:0;top:31%;text-align:center;pointer-events:none;opacity:0;transform:scale(.3) ;transition:.28s cubic-bezier(.2,1.7,.4,1)}
 #kat.on{opacity:1;transform:}#kat small{display:block;font-size:19px;color:#ffd23f}#kat b{display:block;font-weight:400;font-size:46px;line-height:1.08}#kat i{display:inline-block;margin-top:6px;font-style:normal;font-size:19px;background:#ffd23f;color:#1a0a33;padding:3px 16px;border-radius:10px}
@@ -47,7 +47,7 @@ input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #39
 #say{position:absolute;left:0;right:0;top:27.5%;text-align:center;pointer-events:none;opacity:0;color:#ffd23f}#say.on{opacity:1}#say small{display:block;font-size:19px;color:#fff}#say b{display:block;font-weight:400;font-size:104px;line-height:1;animation:vr .3s cubic-bezier(.2,1.7,.4,1)}#say.son b{color:#ff5b4e}@keyframes vr{from{transform:scale(1.7);opacity:.2}}
 </style></head><body>
 <canvas id="cv"></canvas>
-<div id="hud"><small class="o">AY'A KALAN</small><div id="km" class="o">384.400 km</div><span id="wn">WIN 0 / 10</span><span id="ds">DÜŞÜŞ 0</span></div>
+<div id="hud"><small class="o">AY'A KALAN</small><div id="km" class="o">1.000.000 km</div><span id="wn">WIN 0 / 10</span><span id="ds">DÜŞÜŞ 0</span></div>
 <div id="uy" class="o"></div><div id="say" class="o"></div><div id="kat"><small class="o"></small><b class="o"></b><i></i></div>
 <div class="gl l" id="gAdd"></div><div class="gl r" id="gDel"></div><div id="feed"></div><div id="show"><i></i><div class="av"></div><b class="nm"></b><strong></strong><em></em></div><button id="gear" aria-label="Ayarlar">⚙</button>
 <div class="ov on" id="bas"><h1 class="o">AY'A<br>BUZDOLABI</h1><p><b>Basılı tut</b>, tırman.<br>Tehlike gelince <b>bırak</b>, merdivene sarıl.</p><button id="go">YÜKLENİYOR</button><a href="./" style="margin-top:22px;color:#cdbdf5;font:700 14px system-ui,sans-serif">Sivilce oyununa dön</a></div>
@@ -65,7 +65,7 @@ input[type=text]{width:100%;padding:12px;border-radius:10px;border:1px solid #39
 <p></p><button class="b go" id="bOk">TAMAM</button></div>
 <script>
 'use strict';
-var $=function(i){return document.getElementById(i)},TOP=384400,GOAL=10,W,H,D,U,cv=$('cv'),c=cv.getContext('2d'),B=137.5;
+var $=function(i){return document.getElementById(i)},TOP=1000000,GOAL=10,W,H,D,U,cv=$('cv'),c=cv.getContext('2d'),B=137.5;
 var Z=[{n:'MAHALLE',y:'BUZDOLABI',ev:['marti','MARTI GELİYOR, BIRAK!'],r:'#ffd9b8'},{n:'BULUTLARIN ÜSTÜ',y:'ÇAMAŞIR MAKİNESİ',ev:['ruzgar','RÜZGÂR, BIRAK!'],r:'#ffffff'},{n:'FIRTINA',y:'AKVARYUM',ev:['yildirim','YILDIRIM, BIRAK!'],r:'#a9bad6'},{n:'KUTUP IŞIKLARI',y:'PİYANO',ev:['keci','KEÇİ GELİYOR, BIRAK!'],r:'#a8f0dc'},{n:'UZAY',y:'İNEK',ev:['tas','GÖKTAŞI, BIRAK!'],r:'#dccbff'},{n:'AY\'A AZ KALDI',y:'ALTIN BUZDOLABI',ev:['tas','GÖKTAŞI, BIRAK!'],r:'#ffeccb'}];
 var KIT=[['b00','b01','b02','marti','balon0'],['b10','b11','b12','b11','balon0','balon1','ucak'],['b20','b21','b22'],['b30','b31','b32'],['tas0','tas1','uydu','ufo'],['tas0','tas1','uydu']],SZ={marti:88,balon0:84,balon1:74,ucak:190,uydu:118,ufo:112,tas0:62,tas1:46};
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
