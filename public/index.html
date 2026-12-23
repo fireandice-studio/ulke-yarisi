@@ -188,20 +188,23 @@ function hNext(){if(hB||!hq.length)return;hB=1;var m=hq.shift(),t;if(m.kind==='f
 var ma=new Audio(),songs=[],mi=0,mOn=S.mOn!==false,mdb=null,murl=null;ma.preload='auto';ma.setAttribute('playsinline','');
 function msg(t){$('mMsg').textContent=t}
 function mdbDo(f){if(mdb)try{f(mdb.transaction('m','readwrite').objectStore('m'))}catch(e){}}
-try{var rq=indexedDB.open('sv-muzik',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('m',{keyPath:'id'})};rq.onsuccess=function(){mdb=rq.result;var q=mdb.transaction('m').objectStore('m').getAll();q.onsuccess=function(){songs=(q.result||[]).concat(songs);mDraw()}}}catch(e){}
+try{var rq=indexedDB.open('sv-muzik',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('m',{keyPath:'id'})};rq.onsuccess=function(){mdb=rq.result;var q=mdb.transaction('m').objectStore('m').getAll();q.onsuccess=function(){songs=(q.result||[]).concat(songs);mDraw();if(run&&mOn&&ma.paused&&songs.length)mPlay(mi);else if(!songs.length)msg('Listede müzik yok. + Müzik ekle ile seç.')}}}catch(e){}
 function mPlay(i){if(!songs.length){msg('Önce müzik ekle.');return}au();mi=((i%songs.length)+songs.length)%songs.length;
  // iPhone'da ses düzeyi ancak bu yolla ayarlanabiliyor
  if(ac&&!mg)try{var src=ac.createMediaElementSource(ma);mg=ac.createGain();src.connect(mg);mg.connect(ac.destination);vol()}catch(e){}
  if(murl)URL.revokeObjectURL(murl);murl=URL.createObjectURL(songs[mi].b);ma.src=murl;var p=ma.play();mOn=S.mOn=true;save('sv3-set',S);
  if(p&&p.then)p.then(function(){msg('Çalıyor: '+songs[mi].n);mDraw()}).catch(function(e){if(e&&e.name==='AbortError')return;msg(e&&e.name==='NotAllowedError'?'Hazır. ▶ Çal\'a bas.':'Bu dosya çalınamadı ('+((e&&e.name)||'hata')+').');mDraw()});mDraw()}
 function mStop(){ma.pause();mOn=S.mOn=false;save('sv3-set',S);msg('Müzik durdu.');mDraw()}
-ma.onended=function(){mPlay(mi+1)};
+ma.onended=function(){mPlay(mi+1)};ma.onpause=ma.onplaying=function(){mDraw()};
 function mDraw(){$('mPlay').textContent=ma.paused?'▶ Çal':'⏸ Durdur';$('mList').innerHTML=songs.map(function(q,i){return '<div><span class="'+(i===mi&&!ma.paused?'on':'')+'">♪ '+esc(q.n)+'</span><button data-i="'+i+'">▶</button><button data-x="'+i+'">Sil</button></div>'}).join('')}
 $('mFile').onchange=function(e){var l=[].slice.call(e.target.files||[]),k=0,bad=0;if(!l.length)return;msg('Ekleniyor…');Promise.all(l.map(function(f){var x=(f.name.split('.').pop()||'').toLowerCase(),T={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav',ogg:'audio/ogg'};if(!/^audio\//.test(f.type)&&!T[x]){bad++;return}
   return new Response(f).arrayBuffer().then(function(b){var o={id:Date.now()+'-'+Math.random(),n:f.name.replace(/\.[a-z0-9]+$/i,''),b:new Blob([b],{type:/^audio\//.test(f.type)?f.type:T[x]})};songs.push(o);k++;mdbDo(function(st){st.put(o)})}).catch(function(){bad++})})).then(function(){e.target.value='';mDraw();if(k&&ma.paused)mPlay(songs.length-k);else msg(k+' müzik eklendi.'+(bad?' '+bad+' dosya ses dosyası değil.':''))})};
 $('mPlay').onclick=function(){ma.paused?mPlay(mi):mStop()};$('mNext').onclick=function(){mPlay(mi+1)};
 $('mList').onclick=function(e){var i=e.target.getAttribute('data-i'),x=e.target.getAttribute('data-x');if(i!=null)mPlay(+i);if(x!=null){x=+x;var o=songs.splice(x,1)[0];mdbDo(function(st){st.delete(o.id)});if(x===mi&&!ma.paused){if(songs.length)mPlay(x);else ma.pause()}else if(x<mi)mi--;mDraw()}};
 $('mVol').value=S.mv;$('sVol').value=S.sv;$('mVol').oninput=function(){S.mv=+this.value;vol();save('sv3-set',S)};$('sVol').oninput=function(){S.sv=+this.value;au();vol();save('sv3-set',S)};$('sVol').onchange=function(){jing([660])};
+// iPhone sesi kesince (yayın, kamera, uygulama değişimi) parmak kalkınca müzik ve ses geri gelir
+function canlan(){if(!run)return;au();if(mOn&&songs.length&&ma.paused&&!ma.ended){if(ma.src)ma.play().then(mDraw).catch(function(){});else mPlay(mi)}}
+['touchend','click'].forEach(function(k){document.addEventListener(k,canlan)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&run){au();if(mOn&&songs.length&&ma.src&&ma.paused)ma.play().catch(function(){})}});var ws=null,wt=0;function conn(force){try{ws&&(ws.onclose=null,ws.close())}catch(e){}ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');ws.onopen=function(){ws.send(JSON.stringify({t:'connect',user:S.user,force:!!force}))};
  ws.onmessage=function(e){var m;try{m=JSON.parse(e.data)}catch(z){return}if(m.t==='gift'){if(run)gift(m);else pend.push(m)}else if(m.t==='hello')hello(m);else if(m.t==='gifts')gifts(m.list);else if(m.t==='state'){var q=m.state;$('st').textContent='Bağlantı: '+({live:'yayına bağlı ✓',connecting:'bağlanıyor…',idle:'kullanıcı adı gir'}[q]||'yayın kapalı, bekleniyor')}};
  ws.onclose=function(){$('st').textContent='Bağlantı: koptu, yeniden deneniyor';clearTimeout(wt);wt=setTimeout(function(){conn()},3000)}}
