@@ -122,8 +122,8 @@ function boost(dt){var b=bst;b.t+=dt;b.v=Math.min(b.mx,b.v+b.mx*1.6*dt);G.a=Math
 function event(dt){evT-=dt;if(ev){ev.t+=dt;if(ev.t>1.25&&!ev.h){ev.h=1;if(ev.k==='yildirim'){flash=1;simsek();vur(120,1.4,2.4)}else vur(260,.35,1.6);sh=hold?14:6;if(hold){drop(16000+Math.random()*16000);return}toz(9,W*.42,H*.56,['#fff','#cfd6e4'],130);card('','SARILDIN!','KURTULDUN');jing([523,784])}if(ev.t>1.25)$('uy').className='o';if(ev.t>2.3){ev=null;evT=4.5+Math.random()*4.5}}
  else if(evT<0&&hold){ev={k:Z[zn].ev[0],t:0,s:Math.random()<.5?1:-1};$('uy').textContent=Z[zn].ev[1];$('uy').className='o on';tn(880,880,.09,.12,'square');tn(880,880,.09,.12,'square',.16)}}
 function simsek(){bolt=[];var x=W*(.25+Math.random()*.5),y=-10;while(y<H*.62){bolt.push([x,y]);x+=(Math.random()-.5)*44*U;y+=(14+Math.random()*22)*U}bolt.t=.35}
-// Ay'a varınca 10 saniye dayanılır; düşürme hediyesi gelirse sayım biter, tur sürer
-var CD=10,cd=0,cdS=0;function cdBas(){cd=CD;cdS=0;bst=ev=null;sp=0;$('uy').className='o';$('kat').classList.remove('on');sh=8;jing([523,659,784,1047])}
+// Ay'a varınca 15 saniye dayanılır; düşürme hediyesi gelirse sayım biter, tur sürer
+var CD=15,cd=0,cdS=0;function cdBas(){cd=CD;cdS=0;bst=ev=null;sp=0;$('uy').className='o';$('kat').classList.remove('on');sh=8;jing([523,659,784,1047])}
 function cdDur(){cd=0;$('say').className='o'}
 function sayim(dt){cd-=dt;if(cd<=0){cdDur();win();return}var n=Math.ceil(cd);if(n!==cdS){cdS=n;$('say').innerHTML='<small>TESLİMATA KALAN</small><b>'+n+'</b>';$('say').className='o on'+(n<4?' son':'');tn(n<4?990:660,n<4?990:660,.14,.22,'square')}}
 function win(){st='zafer';bst=null;G.w++;hold=false;$('wn').textContent='WIN '+Math.min(G.w,GOAL)+' / '+GOAL;$('uy').className='o';card('TESLİM EDİLDİ',G.w>=GOAL?'ŞAMPİYON 🏆':"AY'A VARDIN!",G.w+'. TESLİMAT');jing([523,659,784,1047,784,1047,1319]);for(var i=0;i<6;i++)setTimeout(function(){toz(24,W*(.2+Math.random()*.6),H*(.25+Math.random()*.3),['#ffd23f','#ffeec2','#fff'],260)},i*300);
