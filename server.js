@@ -137,6 +137,6 @@ wss.on('connection', ws => {
 });
 
 server.listen(process.env.PORT || 3000, () => {
-  console.log('Sivilce Ustası çalışıyor, port', process.env.PORT || 3000);
+  console.log('Ay\'a Buzdolabı çalışıyor, port', process.env.PORT || 3000);
   connect();
 });

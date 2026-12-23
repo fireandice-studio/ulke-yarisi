@@ -1,11 +1,5 @@
-# Sivilce Ustası — TikTok canlı yayın oyunu (telefon)
+# Ay'a Buzdolabı — TikTok canlı yayın oyunu (telefon)
 
-Yayıncı elindeki siyah nokta vakumunu yüzde gezdirir; her tur 100.000 sivilceden başlar (~1 dk); sıfırlanınca 10'dan geri sayar, ekleyen olmazsa WIN, hedef 20.
-- 1 jeton = 10.000 sivilce. EKLE: LIVE FEST, Kalp, Mishka Bear. SİL: TikTok, Rosa, Elle Kalp
-- Parfüm aleti bir seviye büyütür, Buket küçültür (5 seviye, her WIN'de 2'ye döner)
-- Hediye atanın fotoğrafı ve adı büyük kartla gösterilir; aynı kişinin peş peşe attıkları toplanır
-- Hediye resimleri TikTok'un kendi listesinden gelir; ⚙'dan hediye değiştirilebilir. Listede olmayanlar jetonu kadar ekler
-- Yayına giren selamlanır. Takip, beğeni ve yorum oyunu etkilemez (TikTok kuralları)
-- Kurulum: Render, Build `npm install`, Start `npm start`, `TIKTOK_USERNAME`
-- Test: `npm test` hediye sayımı; oyunda ⚙ > Dene
-- Eski atlı oyun `atli-oyun` dalında duruyor
+Kurye merdivenle Ay'a tırmanır (1.000.000 km, 6 katman). Basılı tut: tırman, bırak: tutun. Ay'a varınca 10'dan geri sayar; düşürme hediyesi gelmezse WIN, hedef 10.
+- 1 jeton = 10.000 km. DÜŞ: LIVE FEST, Kalp, Buket, Mishka Bear. ÇIK: TikTok, Rosa, Parfüm, Elle Kalp. Listede olmayan hediye jetonu kadar düşürür.
+- Üstte kamera paneli: kullanıcının fotoğrafı ya da ön kamera (görüntü telefondan çıkmaz).
