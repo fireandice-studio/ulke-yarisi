@@ -1,5 +1,5 @@
 # Ay'a Buzdolabı — TikTok canlı yayın oyunu (telefon)
 
-Kurye merdivenle Ay'a tırmanır (1.000.000 km, 6 katman). Basılı tut: tırman, bırak: tutun. Ay'a varınca 10'dan geri sayar; düşürme hediyesi gelmezse WIN, hedef 10.
-- 1 jeton = 10.000 km. DÜŞ: LIVE FEST, Kalp, Buket, Mishka Bear. ÇIK: TikTok, Rosa, Parfüm, Elle Kalp. Listede olmayan hediye jetonu kadar düşürür.
+Kurye merdivenle Ay'a tırmanır (1.000.000 km, 6 katman). Basılı tut: tırman, bırak: tutun. Ay'a varınca 10'dan geri sayar; düşürme hediyesi gelmezse WIN, hedef 15.
+- 1 jeton = 5.000 km. DÜŞ: LIVE FEST, Kalp, Buket, Mishka Bear. ÇIK: TikTok, Rosa, Parfüm, Elle Kalp. Listede olmayan hediye jetonu kadar düşürür.
 - Üstte kamera paneli: kullanıcının fotoğrafı ya da ön kamera (görüntü telefondan çıkmaz).
