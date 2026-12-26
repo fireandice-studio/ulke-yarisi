@@ -100,7 +100,7 @@ function connect() {
     const nick = String(d.uniqueId || u.displayId || u.uniqueId || d.nickname || u.nickname || '').slice(0, 40);
     if (uid && nick) send({ t: 'hello', kind, uid, nick });
   };
-  c.on(EV.MEMBER || 'member', d => { if (d.action == null || Number(d.action) <= 1) hello('join', d); });
+  c.on(EV.MEMBER || 'member', d => hello('join', d));
   c.on(EV.FOLLOW || 'follow', d => hello('follow', d));
   c.on('error', e => console.log('[hata]', String((e && (e.info || e.message)) || e).slice(0, 200)));
   c.on(EV.STREAM_END || 'streamEnd', () => { if (c === conn) { setState('ended'); retry(); } });
