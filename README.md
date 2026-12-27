@@ -1,3 +1,5 @@
-# Divanın Yayını — TikTok canlı yayın oyunları (telefon)
+# Divanın Yayını — TikTok canlı yayın oyunu (telefon)
 
-- `index.html`: Kelime Yarışması. Sorular `sorular.js` (1275 soru). Cevap yorumdan okunur, yalnızca ilk bilen 10 puan alır. 1 TikTok atanın kendi puanını 1 kat artırır (en fazla 10X, ilk bildiğinde kullanılır). Beni Sev harf aç, Rosa soru senin, Buket altın soru 2X, Elle Kalp elmas soru 5X, Taç gecenin kralı. 6 harf ve üstünde 25 saniye kala 1 harf kendiliğinden açılır.
+- `index.html`: Kelime Yarışması. Sorular `sorular.js` (1275 soru). Cevap yorumdan okunur, yalnızca ilk bilen 10 puan alır.
+- Hediyeler: Beni Sev destek (teşekkür), TikTok atanın kendi puanını 1 kat artırır (en fazla 10X), Parfüm çark çevirir (10 eşit dilim: 4×3X, 3×5X, 2×10X, 1×50X; kişinin ilk bilişinde bir kez çarpılır), Taç gecenin kralı. Listede olmayan hediyelerin her jetonu 1 TikTok sayılır.
+- Ödül yalnız puandır. 6 harf ve üstünde 25 saniye kala 1 harf açılır.
