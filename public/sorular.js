@@ -682,7 +682,7 @@ var SORU=[
 [6,"Zengin arabasını ... aşırır","DAĞDAN",0],
 [6,"Alet işler, el ...","ÖVÜNÜR",1],
 [6,"Atılan ok geri ...","DÖNMEZ",1],
-[6,"Baba oğluna bağ bağışlamış, oğul babaya bir ... üzüm vermemiş","SALKIM",1],
+[6,"Baba oğula bağ vermiş, oğul babaya bir ... üzüm vermemiş","SALKIM",1],
 [6,"Borç yiğidin ...","KAMÇISIDIR",1],
 [6,"Çam sakızı ... armağanı","ÇOBAN",1],
 [6,"Deveyi yardan uçuran bir tutam ...","OTTUR",1],
