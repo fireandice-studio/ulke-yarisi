@@ -1,5 +1,4 @@
-# Ay'a Buzdolabı — TikTok canlı yayın oyunu (telefon)
+# Divanın Yayını — TikTok canlı yayın oyunları (telefon)
 
-Kurye merdivenle Ay'a tırmanır (1.000.000 km, 6 katman). Basılı tut: tırman, bırak: tutun. Ay'a varınca 15'ten geri sayar; düşürme hediyesi gelmezse WIN, hedef 20.
-- 1 jeton = 5.000 km. DÜŞ: LIVE FEST, Kalp, Buket, Mishka Bear, Taç (yere). ÇIK: TikTok, Rosa, Parfüm, Elle Kalp, Gece Yıldızı (Ay'a). Beni Sev: destek yazısı. Unicorn Fantasy: yayını kapat ekranı. Listede olmayan hediye jetonu kadar düşürür.
-- Üstte kamera paneli: kullanıcının fotoğrafı ya da ön kamera (görüntü telefondan çıkmaz).
+- `index.html`: Kelime Yarışması. Sorular `sorular.js` (1069 soru). Cevap yorumdan okunur, yalnızca ilk bilen 10 puan alır. Hediyeler puan vermez: Beni Sev destek, TikTok harf aç, Rosa soru senin, Buket altın soru 2X, Elle Kalp altın soru 5X, Taç gecenin kralı (fotoğraf panelde).
+- `ay.html`: Ay'a Buzdolabı.

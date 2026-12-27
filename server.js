@@ -102,6 +102,12 @@ function connect() {
   };
   c.on(EV.MEMBER || 'member', d => hello('join', d));
   c.on(EV.FOLLOW || 'follow', d => hello('follow', d));
+  // Kelime yarışması: cevaplar yorumdan okunur
+  c.on(EV.CHAT || 'chat', d => {
+    if (c !== conn) return;
+    const p = parse(d), text = String(d.comment || d.content || '').slice(0, 120);
+    if (text && p.nick) send({ t: 'chat', uid: p.uid, nick: String(p.nick).slice(0, 40), av: p.av, text });
+  });
   c.on('error', e => console.log('[hata]', String((e && (e.info || e.message)) || e).slice(0, 200)));
   c.on(EV.STREAM_END || 'streamEnd', () => { if (c === conn) { setState('ended'); retry(); } });
   c.on(EV.DISCONNECTED || 'disconnected', () => { if (c === conn) { setState('disconnected'); retry(); } });
